@@ -65,6 +65,11 @@ textarea{min-height:90px;resize:vertical}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .chip.on{background:var(--yellow);border-color:var(--yellow);color:#0B1B3A}
+/* Yangi Manzil tanlash (Tablar) uslubi */
+.loc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line);padding:4px;border-radius:16px;margin-bottom:10px}
+.loc-tabs button{border:0;background:transparent;color:var(--muted);padding:10px 8px;border-radius:12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.loc-tabs button.on{background:var(--card);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.loc-card{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
 .ava{width:50px;height:50px;border-radius:50%;background:var(--yellow);color:#0B1B3A;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
 .usta{display:flex;gap:12px;align-items:center}.usta>div:nth-child(2){flex:1}
 .sum{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
@@ -80,7 +85,6 @@ nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;
 nav button{flex:1;background:none;border:0;border-radius:20px;padding:9px 0 8px;font:inherit;font-weight:800;font-size:12px;color:rgba(255,255,255,.7);cursor:pointer}
 nav button.on{background:var(--yellow);color:#0B1B3A}
 nav button span{display:block;font-size:20px}
-.demo{background:rgba(255,201,31,.25);border-radius:14px;padding:10px 14px;font-size:12px;font-weight:800;margin-bottom:16px}
 .empty{text-align:center;padding:30px 10px}.empty span{font-size:56px;display:block;margin-bottom:8px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
@@ -108,7 +112,10 @@ const TXT=[
 ['orderTitle','Buyurtma','Заказ','Order'],
 ['orderSub','Qisqa ma’lumot kiriting','Укажите краткие данные','Enter a few details'],
 ['address','Manzil','Адрес','Address'],
+['tabManual','✍️ Qo‘lda kiritish','✍️ Ввести вручную','✍️ Type address'],
+['tabGps','📍 Turgan joyim','📍 Моя геолокация','📍 Current location'],
 ['addrPh','Masalan: Chilonzor, 9-kvartal, 12-uy','Например: Чиланзар, 9-й квартал, дом 12','E.g. Chilanzar, block 9, house 12'],
+['extraAddrPh','Kvartira, podyezd yoki mo‘ljal (ixtiyoriy)','Квартира, подъезд или ориентир (необязательно)','Apt, entrance, or landmark (optional)'],
 ['problem','Muammoni yozing (ixtiyoriy)','Опишите проблему (необязательно)','Describe the problem (optional)'],
 ['problemPh','Nima buzilgan?','Что сломалось?','What is broken?'],
 ['when','Qachon kerak?','Когда нужно?','When do you need it?'],
@@ -159,14 +166,13 @@ const TXT=[
 ['payChoose','Telegram chatida usulni tanlang','Выберите способ в чате Telegram','Choose a method in the Telegram chat'],
 ['rating','Baho','Оценка','Rating'],
 ['notifyNote','Holat o‘zgarganda sizga bot orqali ham xabar yuboramiz.','Об изменении статуса сообщим и в боте.','We will also notify you in the bot when the status changes.'],
-['locBtn','📍 Joylashuvimni yuborish','📍 Отправить мою геолокацию','📍 Share my location'],
-['locFind','Aniqlanmoqda…','Определяем…','Locating…'],
-['locOk','Joylashuv qo‘shildi','Геолокация добавлена','Location added'],
+['locBtn','📍 Turgan joyimni aniqlash','📍 Определить мою геолокацию','📍 Detect my location'],
+['locFind','Joylashuv aniqlanmoqda…','Определяем местоположение…','Detecting location…'],
+['locOk','Joylashuv aniqlandi','Местоположение определено','Location detected'],
 ['locSent','Joylashuv yuborildi','Геолокация отправлена','Location sent'],
-['locErr','Joylashuvni aniqlab bo‘lmadi. Telegram sozlamalarida ruxsat bering yoki manzilni yozing.','Не удалось определить местоположение. Разрешите доступ в настройках Telegram или напишите адрес.','Could not get your location. Allow access in Telegram settings or type the address.'],
-['locNote','Joylashuv ustaga va Hamusta jamoasiga yuboriladi.','Геолокация передаётся мастеру и команде Hamusta.','Your location is shared with the pro and the Hamusta team.'],
-['addrOr','Manzilni yozmasangiz ham bo‘ladi: joylashuvni yuboring.','Адрес можно не писать: достаточно отправить геолокацию.','You can skip typing the address and share your location instead.'],
-['needAddr','Manzil yozing yoki joylashuvni yuboring.','Укажите адрес или отправьте геолокацию.','Enter an address or share your location.'],
+['locErr','Joylashuvni aniqlab bo‘lmadi. GPS yoqilganini tekshiring yoki manzilni qo‘lda yozing.','Не удалось определить. Проверьте GPS или введите адрес вручную.','Could not get location. Check GPS or enter address manually.'],
+['locNote','Aniq GPS koordinatalar ustaga xaritada ko‘rinadi.','Точные GPS-координаты будут видны мастеру на карте.','Exact GPS coordinates will be shown to the pro on the map.'],
+['needAddr','Iltimos, manzilni yozing yoki "Turgan joyim" orqali lokatsiya yuboring.','Пожалуйста, напишите адрес или отправьте геолокацию.','Please enter an address or share your location.'],
 ['back','Orqaga','Назад','Back'],
 ['s0','Buyurtma yuborildi','Заказ отправлен','Order sent'],
 ['s1','Usta qabul qildi','Мастер принял заказ','Pro accepted'],
@@ -188,7 +194,7 @@ const t=k=>{const d=I[LANG]&&I[LANG][k];return d!=null?d:I.uz[k]};
 const tr=o=>o[LANG]||o.uz;
 function setLang(l){LANG=l;try{localStorage.setItem('hl',l)}catch(e){}document.documentElement.lang=l;document.title=t('title');render()}
 const LOGO='<svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#062860"/><path d="M21 38 50 18l29 20v10L50 29 21 48z" fill="#FFC91F"/><path d="M33 40l9-5v14h16V35l9 5v34h-9V58H42v16h-9z" fill="#FFC91F"/></svg>';
-// Xizmat va kategoriya nomlari: serverga doim o‘zbekcha (uz) yuboriladi
+
 const CATS=[
 {id:'san',n:{uz:'Santexnik',ru:'Сантехник',en:'Plumber'},i:'🚰',t:'#CFE8FF',items:[
 [{uz:'Kran almashtirish',ru:'Замена крана',en:'Faucet replacement'},80000],
@@ -219,19 +225,33 @@ const CATS=[
 const KASB={san:'santexnik',el:'elektrik',mz:'muzlatgich',kym:'kir yuvish mashinasi',kon:'konditsioner',usta:'boshqa'};
 const TIMES=[{uz:'Hozir',ru:'Сейчас',en:'Now'},{uz:'Bugun kechqurun',ru:'Сегодня вечером',en:'This evening'},{uz:'Ertaga',ru:'Завтра',en:'Tomorrow'}];
 const PAYS={naqd:{uz:'naqd',ru:'наличные',en:'cash'},karta:{uz:'karta',ru:'карта',en:'card'}};
-// Serverdan kelgan (o‘zbekcha) matnlarni tilga o‘giradi
 const ITEMS={};CATS.forEach(c=>c.items.forEach(it=>{ITEMS[it[0].uz]=it[0]}));
 const itemT=x=>ITEMS[x]?tr(ITEMS[x]):x;
 const kasbT=k=>{const c=CATS.find(c=>KASB[c.id]===k);return c?tr(c.n):k};
 const timeT=v=>{const x=TIMES.find(q=>q.uz===v);return x?tr(x):v};
 const payT=p=>PAYS[p]?tr(PAYS[p]):p;
 const addrT=a=>a==='Manzil kiritilmagan'?t('notEntered'):a==='Joylashuv yuborildi'?t('locSent'):a;
-const addrShow=()=>{const a=(S.addr||'').trim();return a?(S.loc?a+' · 📍':a):(S.loc?'📍 '+t('locSent'):t('notEntered'))};
+
+// Tasdiqlash sahifasida manzil qanday ko'rinishini aniqlaydi
+const addrShow=()=>{
+  const a=(S.addr||'').trim();
+  const g=(S.locAddr||'').trim();
+  if(S.locMode==='gps'){
+    if(g && a) return `${g} (${a}) 📍`;
+    if(g) return `${g} 📍`;
+    if(S.loc) return `📍 ${t('locSent')} (${a||S.loc.lat+','+S.loc.lon})`;
+    return t('notEntered');
+  }
+  return a ? (S.loc ? a+' · 📍' : a) : (S.loc ? '📍 '+t('locSent') : t('notEntered'));
+};
+
 const perrT=m=>/topilmadi/i.test(m||'')?t('promoNotFound'):/ishlatilgan/i.test(m||'')?t('promoUsed'):(m||t('promoBad'));
 const nSvc=n=>LANG==='ru'?n+' '+((n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'услуги':'услуг'):LANG==='en'?n+' services':n+' xizmat';
 const steps=()=>[t('s0'),t('s1'),t('s2'),t('s3')];
 let UST=null;
-const S={tab:'home',view:'home',cat:null,item:null,time:'Hozir',note:'',addr:'',usta:null,orders:[],cur:null,promoCode:'',promoOk:null,promoErr:'',promoBusy:false,loc:null,locBusy:false,locErr:''};
+
+// S holatiga locMode ('manual' yoki 'gps') va locAddr (aniqlangan ko'cha nomi) qo'shildi
+const S={tab:'home',view:'home',cat:null,item:null,time:'Hozir',note:'',addr:'',usta:null,orders:[],cur:null,promoCode:'',promoOk:null,promoErr:'',promoBusy:false,locMode:'manual',loc:null,locAddr:'',locBusy:false,locErr:''};
 const $=document.getElementById('app');
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+t('cur');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -248,25 +268,87 @@ const say=m=>TG&&TG.showAlert?TG.showAlert(m):alert(m);
 let OSIG='';
 async function loadOrders(){if(!TG||!TG.initData)return;try{const r=await fetch(API+'/myorders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})});if(!r.ok)return;const d=await r.json();const sig=JSON.stringify(d.orders);if(sig===OSIG)return;OSIG=sig;S.orders=d.orders;if(S.cur)S.cur=S.orders.find(x=>x.id===S.cur.id)||S.cur;if(S.view==='orders'||S.view==='track')render()}catch(e){}}
 setInterval(()=>{if(S.view==='orders'||S.view==='track')loadOrders()},8000);
-// Joylashuv: Telegram LocationManager, bo‘lmasa brauzer geolocation
-function locFail(){S.locBusy=false;S.locErr=t('locErr');render()}
-function locDone(la,lo){S.loc={lat:Math.round(la*1e5)/1e5,lon:Math.round(lo*1e5)/1e5};S.locBusy=false;S.locErr='';render()}
-function geoFallback(){if(!navigator.geolocation)return locFail();navigator.geolocation.getCurrentPosition(p=>locDone(p.coords.latitude,p.coords.longitude),locFail,{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
-function getLoc(){
-if(S.locBusy)return;
-S.locBusy=true;S.locErr='';render();
-setTimeout(()=>{if(S.locBusy)locFail()},20000);
-const LM=TG&&TG.LocationManager;
-if(LM&&LM.init){
-try{LM.init(()=>{
-if(!LM.isLocationAvailable)return geoFallback();
-LM.getLocation(l=>{if(l&&typeof l.latitude==='number')locDone(l.latitude,l.longitude);else locFail()})
-})}catch(e){geoFallback()}
-}else geoFallback();
+
+// ===== JOYLASHUV (LOKATSIYA) FUNKSIYALARI =====
+function setLocMode(m){
+  S.locMode=m;
+  S.locErr='';
+  render();
+  // Agar GPS rejimi tanlansa va hali lokatsiya olinmagan bo'lsa, darhol aniqlashni boshlaydi
+  if(m==='gps' && !S.loc && !S.locBusy){
+    getLoc();
+  }
 }
-function clearLoc(){S.loc=null;S.locErr='';render()}
-function toPros(){if(!(S.addr||'').trim()&&!S.loc){say(t('needAddr'));return}loadUstalar()}
-// Promo kod: kod faqat serverda tekshiriladi
+
+function locFail(){S.locBusy=false;S.locErr=t('locErr');render()}
+
+// Koordinatalardan ko'cha/tuman nomini avtomatik aniqlash (Reverse Geocoding)
+async function fetchAddressName(lat, lon){
+  try{
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${LANG}`);
+    if(!res.ok) return;
+    const data = await res.json();
+    if(data && data.address){
+      const a = data.address;
+      const parts = [
+        a.city || a.town || a.village || a.state,
+        a.suburb || a.district || a.neighbourhood || a.county,
+        a.road || a.pedestrian,
+        a.house_number
+      ].filter(Boolean);
+      if(parts.length > 0){
+        S.locAddr = parts.join(', ');
+        render();
+      }
+    }
+  }catch(e){}
+}
+
+function locDone(la,lo){
+  const lat = Math.round(la*1e5)/1e5;
+  const lon = Math.round(lo*1e5)/1e5;
+  S.loc={lat, lon};
+  S.locBusy=false;
+  S.locErr='';
+  render();
+  fetchAddressName(lat, lon);
+}
+
+function geoFallback(){
+  if(!navigator.geolocation)return locFail();
+  navigator.geolocation.getCurrentPosition(
+    p=>locDone(p.coords.latitude,p.coords.longitude),
+    locFail,
+    {enableHighAccuracy:true,timeout:15000,maximumAge:60000}
+  );
+}
+
+function getLoc(){
+  if(S.locBusy)return;
+  S.locBusy=true;S.locErr='';render();
+  setTimeout(()=>{if(S.locBusy)locFail()},20000);
+  const LM=TG&&TG.LocationManager;
+  if(LM&&LM.init){
+    try{LM.init(()=>{
+      if(!LM.isLocationAvailable)return geoFallback();
+      LM.getLocation(l=>{if(l&&typeof l.latitude==='number')locDone(l.latitude,l.longitude);else locFail()})
+    })}catch(e){geoFallback()}
+  }else geoFallback();
+}
+
+function clearLoc(){S.loc=null;S.locAddr='';S.locErr='';render()}
+
+function toPros(){
+  const hasManual = (S.addr||'').trim().length > 0;
+  const hasGps = !!S.loc;
+  if(!hasManual && !hasGps){
+    say(t('needAddr'));
+    return;
+  }
+  loadUstalar();
+}
+
+// Promo kod
 async function applyPromo(){
 if(S.promoBusy)return;
 const code=(S.promoCode||'').trim();
@@ -282,18 +364,29 @@ else{S.promoOk=null;S.promoErr=d.ok?t('promoNoDisc'):perrT(d.error)}
 S.promoBusy=false;render();
 }
 function clearPromo(){S.promoOk=null;S.promoCode='';S.promoErr='';render()}
+
 async function order(){
 if(S.sending)return;
 if(!TG||!TG.initData){say(t('tgOrder'));return}
 S.sending=true;render();
-const addr=(S.addr||'').trim()||(S.loc?'Joylashuv yuborildi':'Manzil kiritilmagan');
+
+// Serverga yuboriladigan yakuniy manzil matnini shakllantirish
+let finalAddr = (S.addr||'').trim();
+if(S.locMode==='gps' && S.loc){
+  if(S.locAddr && finalAddr) finalAddr = `${S.locAddr} (${finalAddr})`;
+  else if(S.locAddr) finalAddr = S.locAddr;
+  else if(!finalAddr) finalAddr = 'Joylashuv yuborildi';
+} else if(!finalAddr){
+  finalAddr = S.loc ? (S.locAddr || 'Joylashuv yuborildi') : 'Manzil kiritilmagan';
+}
+
 try{
-const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,order:{cat:S.cat.n.uz,item:S.item[0].uz,price:S.item[1],usta:S.usta.n,ustaIdx:S.usta.i,time:S.time,addr:addr,note:S.note,promo:S.promoOk?S.promoOk.code:'',loc:S.loc}})});
+const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,order:{cat:S.cat.n.uz,item:S.item[0].uz,price:S.item[1],usta:S.usta.n,ustaIdx:S.usta.i,time:S.time,addr:finalAddr,note:S.note,promo:S.promoOk?S.promoOk.code:'',loc:S.loc}})});
 const d=await r.json().catch(()=>({}));
 if(!r.ok){
 if(S.promoOk&&/promo/i.test(d.error||'')){S.sending=false;S.promoOk=null;S.promoErr=perrT(d.error);render();say(perrT(d.error));return}
 throw new Error('server')}
-S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.promoOk=null;S.promoCode='';S.promoErr='';S.loc=null;S.tab='orders';S.sending=false;go('track');
+S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.promoOk=null;S.promoCode='';S.promoErr='';S.loc=null;S.locAddr='';S.tab='orders';S.sending=false;go('track');
 }catch(e){S.sending=false;render();say(t('orderFail'))}
 }
 function next(){if(S.cur.step<3)S.cur.step++;render()}
@@ -304,16 +397,52 @@ function back(){const m={svc:'home',form:'svc',ustalar:'form',confirm:'ustalar',
 function langBar(){return `<div class="lang">${LANGS.map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')" aria-label="${LABEL[l]}">${LABEL[l]}</button>`).join('')}</div>`}
 function header(ttl,sub,showBack){return `<header>${showBack?`<button class="back" onclick="back()" aria-label="${t('back')}">←</button>`:LOGO}<div><b>${ttl}</b><small>${sub}</small></div>${langBar()}</header>`}
 function nav(){return `<nav><button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span>🏠</span>${t('navServices')}</button><button class="${S.tab==='orders'?'on':''}" onclick="tab('orders')"><span>📋</span>${t('myOrders')}${S.orders.length?' ('+S.orders.length+')':''}</button></nav>`}
-function locBlock(){
-if(S.loc)return `<div class="pok" style="margin-top:10px"><span>📍 <b>${t('locOk')}</b></span><button onclick="clearLoc()">${t('remove')}</button></div><p class="muted" style="margin:6px 2px 0">${t('locNote')}</p>`;
-return `<button class="btn alt" style="margin-top:10px;padding:13px;font-size:15px" onclick="getLoc()" ${S.locBusy?'disabled':''}>${S.locBusy?t('locFind'):t('locBtn')}</button>${S.locErr?`<div class="perr">${esc(S.locErr)}</div>`:`<p class="muted" style="margin:6px 2px 0">${t('addrOr')}</p>`}`}
+
+// Yangilangan Manzil va Lokatsiya bloki
+function addressSection(){
+  const isGps = S.locMode === 'gps';
+  let body = '';
+  if(!isGps){
+    // 1. Qo'lda kiritish rejimi
+    body = `<input id="a" value="${esc(S.addr)}" placeholder="${esc(t('addrPh'))}" oninput="S.addr=this.value">`;
+  } else {
+    // 2. GPS lokatsiya rejimi
+    if(S.loc){
+      body = `<div class="loc-card">
+        <div class="pok">
+          <div>
+            <b>📍 ${t('locOk')}</b>
+            ${S.locAddr ? `<div style="font-size:13px;margin-top:4px;font-weight:700">${esc(S.locAddr)}</div>` : `<div class="muted" style="font-size:12px;margin-top:2px">${S.loc.lat}, ${S.loc.lon}</div>`}
+          </div>
+          <button onclick="clearLoc()">${t('remove')}</button>
+        </div>
+        <input id="a" style="margin-top:10px;box-shadow:none;border:1px solid var(--line)" value="${esc(S.addr)}" placeholder="${esc(t('extraAddrPh'))}" oninput="S.addr=this.value">
+        <p class="muted" style="margin:8px 2px 0;font-size:12px">${t('locNote')}</p>
+      </div>`;
+    } else {
+      body = `<div class="loc-card">
+        <button class="btn alt" style="margin-top:0;padding:14px;font-size:15px" onclick="getLoc()" ${S.locBusy?'disabled':''}>${S.locBusy?t('locFind'):t('locBtn')}</button>
+        ${S.locErr?`<div class="perr">${esc(S.locErr)}</div>`:''}
+      </div>`;
+    }
+  }
+
+  return `<label>${t('address')}</label>
+  <div class="loc-tabs">
+    <button type="button" class="${!isGps?'on':''}" onclick="setLocMode('manual')">${t('tabManual')}</button>
+    <button type="button" class="${isGps?'on':''}" onclick="setLocMode('gps')">${t('tabGps')}</button>
+  </div>
+  ${body}`;
+}
+
 function promoBlock(){
 if(S.promoOk)return `<label>${t('promoTitle')}</label><div class="pok"><span>🎁 <b>${esc(S.promoOk.code)}</b> ${t('applied')}</span><button onclick="clearPromo()">${t('remove')}</button></div>`;
 return `<label for="p">${t('promoLabel')}</label><div class="prow"><input id="p" value="${esc(S.promoCode)}" placeholder="${esc(t('promoPh'))}" autocapitalize="characters" autocomplete="off" oninput="S.promoCode=this.value"><button class="btn alt" onclick="applyPromo()" ${S.promoBusy?'disabled':''}>${S.promoBusy?'…':t('apply')}</button></div>${S.promoErr?`<div class="perr">${esc(S.promoErr)}</div>`:''}`}
+
 function render(){let h='',v=S.view;
 if(v==='home'){h=header('Hamusta',t('brandSub'))+`<main><div class="hero"><b>${t('heroTitle')}</b><p>${t('heroText')}</p><i>🛠️</i></div><h1>${t('whichPro')}</h1><div class="grid">${CATS.map(c=>`<button class="cat" style="--t:${c.t}" onclick="pickCat('${c.id}')"><span>${c.i}</span><b>${tr(c.n)}</b><small>${nSvc(c.items.length)}</small></button>`).join('')}</div><h2>${t('whyUs')}</h2><div class="trust"><div><em>✅</em>${t('trust1')}</div><div><em>💰</em>${t('trust2')}</div><div><em>🛡</em>${t('trust3')}</div><div><em>⭐</em>${t('trust4')}</div></div></main>`}
 if(v==='svc'){h=header(tr(S.cat.n),t('exactPrices'),1)+`<main><h1>${t('chooseService')}</h1>${S.cat.items.map((it,i)=>`<button class="row" onclick="pickItem(${i})"><div><b>${tr(it[0])}</b><div class="muted">${t('warranty')}</div></div><div class="price">${fmt(it[1])}</div></button>`).join('')}</main>`}
-if(v==='form'){h=header(t('orderTitle'),t('orderSub'),1)+`<main><div class="sum"><p><b>${esc(tr(S.item[0]))}</b><span class="price">${fmt(S.item[1])}</span></p><p class="muted">${tr(S.cat.n)}</p></div><label for="a">${t('address')}</label><input id="a" value="${esc(S.addr)}" placeholder="${esc(t('addrPh'))}" oninput="S.addr=this.value">${locBlock()}<label for="n">${t('problem')}</label><textarea id="n" placeholder="${esc(t('problemPh'))}" oninput="S.note=this.value">${esc(S.note)}</textarea><label>${t('when')}</label><div class="chips">${TIMES.map(x=>`<button class="chip ${S.time===x.uz?'on':''}" onclick="setTime('${x.uz}')">${tr(x)}</button>`).join('')}</div><button class="btn" onclick="toPros()">${t('seePros')}</button></main>`}
+if(v==='form'){h=header(t('orderTitle'),t('orderSub'),1)+`<main><div class="sum"><p><b>${esc(tr(S.item[0]))}</b><span class="price">${fmt(S.item[1])}</span></p><p class="muted">${tr(S.cat.n)}</p></div>${addressSection()}<label for="n">${t('problem')}</label><textarea id="n" placeholder="${esc(t('problemPh'))}" oninput="S.note=this.value">${esc(S.note)}</textarea><label>${t('when')}</label><div class="chips">${TIMES.map(x=>`<button class="chip ${S.time===x.uz?'on':''}" onclick="setTime('${x.uz}')">${tr(x)}</button>`).join('')}</div><button class="btn" onclick="toPros()">${t('seePros')}</button></main>`}
 if(v==='ustalar'){const k=KASB[S.cat.id];const L=UST?UST.map((u,i)=>[u,i]).filter(x=>x[0].kasb===k):[];h=header(t('prosTitle'),t('trust1'),1)+`<main>${S.err?`<div class="empty"><span>📡</span><p class="muted">${t('loadFail')}</p></div><button class="btn" onclick="loadUstalar()">${t('retry')}</button>`:!UST?`<div class="empty"><span>⏳</span><p class="muted">${t('loading')}</p></div>`:L.length?L.map(([u,i])=>`<button class="row" onclick="pickUsta(${i})"><div class="usta"><div class="ava">${esc(u.ism[0])}</div><div><b>${esc(u.ism)}</b> <span class="badge">${t('verified')}</span><div class="muted">${esc(kasbT(u.kasb))}</div></div></div></button>`).join(''):`<div class="empty"><span>🔍</span><p class="muted">${t('noPros')}</p></div>`}</main>`}
 if(v==='confirm'){const fin=S.promoOk?S.promoOk.final:S.item[1];h=header(t('confirmTitle'),t('confirmSub'),1)+`<main><div class="sum"><p><span>${t('service')}</span><b>${esc(tr(S.item[0]))}</b></p><p><span>${t('pro')}</span><b>${esc(S.usta.n)}</b></p><p><span>${t('time')}</span><b>${timeT(S.time)}</b></p><p><span>${t('address')}</span><b>${esc(addrShow())}</b></p>${S.promoOk?`<p><span>${t('price')}</span><b>${fmt(S.item[1])}</b></p><p><span>${t('discount')}</span><b style="color:var(--ok)">−${fmt(S.promoOk.disc)}</b></p>`:''}<p><span>${t('total')}</span><b class="price">${fmt(fin)}</b></p></div>${promoBlock()}<p class="muted">${t('payNote')}</p><button class="btn" onclick="order()" ${S.sending?'disabled':''}>${S.sending?t('sending'):t('placeOrder')}</button></main>`}
 if(v==='orders'){h=header(t('myOrders'),t('myOrdersSub'))+`<main>${S.orders.length?S.orders.map((o,i)=>`<button class="row" onclick="openOrder(${i})"><div><b>${esc(itemT(o.item))}</b><div class="muted">${esc(o.usta)} · ${o.rej?t('rejected'):steps()[o.step]}</div></div><div class="price">${fmt(o.price)}</div></button>`).join(''):`<div class="empty"><span>📋</span><p class="muted">${t('noOrders')}</p></div><button class="btn" onclick="tab('home')">${t('pickService')}</button>`}</main>`}
