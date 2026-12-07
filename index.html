@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hamusta: usta va texnika ta’miri</title>
+<title>Hamusta</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23FFC91F'/%3E%3Cpath d='M21 40 50 20l29 20v10L50 31 21 50z' fill='%23062860'/%3E%3Cpath d='M33 42l9-5v14h16V37l9 5v34h-9V60H42v16h-9z' fill='%23062860'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFC91F;--sheet:#F6F7FB;--card:#fff;--text:#0B1B3A;--muted:#5F6B86;--line:#E3E8F3;--navy:#062860;--yellow:#FFC91F;--ok:#12A15F;--shadow:0 6px 18px rgba(6,40,96,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sheet:#0A1530;--card:#13224A;--text:#F1F4FF;--muted:#A3AFCF;--line:#26396B;--ok:#4CD08C;--shadow:none}}
-:root[data-theme="dark"]{--sheet:#0A1530;--card:#13224A;--text:#F1F4FF;--muted:#A3AFCF;--line:#26396B;--ok:#4CD08C;--shadow:none}
+:root{--bg:#FFC91F;--sheet:#F6F7FB;--card:#fff;--text:#0B1B3A;--muted:#5F6B86;--line:#E3E8F3;--navy:#062860;--yellow:#FFC91F;--ok:#12A15F;--err:#D33A3A;--shadow:0 6px 18px rgba(6,40,96,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sheet:#0A1530;--card:#13224A;--text:#F1F4FF;--muted:#A3AFCF;--line:#26396B;--ok:#4CD08C;--err:#FF7A7A;--shadow:none}}
+:root[data-theme="dark"]{--sheet:#0A1530;--card:#13224A;--text:#F1F4FF;--muted:#A3AFCF;--line:#26396B;--ok:#4CD08C;--err:#FF7A7A;--shadow:none}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-weight:600}
 button{-webkit-tap-highlight-color:transparent;transition:transform .12s}
 button:active{transform:scale(.97)}
 #app{max-width:460px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--sheet)}
 header{background:var(--yellow);color:#0B1B3A;padding:16px 18px 30px;display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header>div:nth-child(2){flex:1;min-width:0}
+.lang{display:flex;gap:4px;flex:none;align-self:flex-start}
+.lang button{border:0;border-radius:99px;padding:5px 8px;font:inherit;font-weight:900;font-size:11px;background:rgba(255,255,255,.55);color:#0B1B3A;cursor:pointer}
+.lang button.on{background:#062860;color:#fff}
 header b{font-size:22px;font-weight:900;display:block;line-height:1.1}
 header small{display:block;font-size:13px;font-weight:700;opacity:.8;margin-top:2px}
 .back{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#0B1B3A;font-size:20px;font-weight:900;cursor:pointer;flex:none;box-shadow:0 3px 8px rgba(6,40,96,.15)}
@@ -47,6 +51,13 @@ h2{font-size:19px;margin:24px 0 12px;font-weight:900}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(6,40,96,.18)}
 .btn:disabled{opacity:.6;cursor:wait}
 .btn.alt{background:var(--navy);color:#fff;box-shadow:none}
+.prow{display:flex;gap:8px;align-items:stretch}
+.prow input{flex:1;min-width:0;text-transform:uppercase}
+.prow .btn{width:auto;margin-top:0;flex:none;padding:0 18px;font-size:15px}
+.perr{color:var(--err);font-size:13px;font-weight:800;margin:8px 2px 0}
+.pok{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(18,161,95,.12);border-radius:16px;padding:12px 14px}
+.pok b{color:var(--ok)}
+.pok button{border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:13px;cursor:pointer;text-decoration:underline}
 label{display:block;font-weight:900;font-size:15px;margin:16px 0 8px}
 input,textarea{width:100%;border:2px solid transparent;background:var(--card);color:var(--text);border-radius:16px;padding:14px;font:inherit;box-shadow:var(--shadow)}
 input:focus,textarea:focus{border-color:var(--yellow);outline:0}
@@ -78,26 +89,157 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <body>
 <div id="app"></div>
 <script>
+// ===== Tillar: uz (asosiy), ru, en =====
+const TXT=[
+['title','Hamusta: usta va texnika ta’miri','Hamusta: мастера и ремонт техники','Hamusta: home repair pros'],
+['cur','so‘m','сум','UZS'],
+['brandSub','Hamma usta bir joyda','Все мастера в одном месте','All pros in one place'],
+['heroTitle','Usta 10 daqiqada eshigingizda','Мастер у вашей двери за 10 минут','A pro at your door in 10 minutes'],
+['heroText','Narx oldindan aniq, ish uchun kafolat.','Цена известна заранее, гарантия на работу.','Upfront price, work guaranteed.'],
+['whichPro','Qanday usta kerak?','Какой мастер нужен?','Which pro do you need?'],
+['whyUs','Nega Hamusta','Почему Hamusta','Why Hamusta'],
+['trust1','Tekshirilgan ustalar','Проверенные мастера','Verified pros'],
+['trust2','Narx oldindan aniq','Цена заранее','Upfront pricing'],
+['trust3','Ish uchun kafolat','Гарантия на работу','Work guarantee'],
+['trust4','Ish tugagach baho','Оценка после работы','Rate after the job'],
+['exactPrices','Aniq narxlar','Точные цены','Fixed prices'],
+['chooseService','Xizmatni tanlang','Выберите услугу','Choose a service'],
+['warranty','Kafolat: 14 kun','Гарантия: 14 дней','Warranty: 14 days'],
+['orderTitle','Buyurtma','Заказ','Order'],
+['orderSub','Qisqa ma’lumot kiriting','Укажите краткие данные','Enter a few details'],
+['address','Manzil','Адрес','Address'],
+['addrPh','Masalan: Chilonzor, 9-kvartal, 12-uy','Например: Чиланзар, 9-й квартал, дом 12','E.g. Chilanzar, block 9, house 12'],
+['problem','Muammoni yozing (ixtiyoriy)','Опишите проблему (необязательно)','Describe the problem (optional)'],
+['problemPh','Nima buzilgan?','Что сломалось?','What is broken?'],
+['when','Qachon kerak?','Когда нужно?','When do you need it?'],
+['seePros','Ustalarni ko‘rish','Показать мастеров','See pros'],
+['prosTitle','Ustalar','Мастера','Pros'],
+['loadFail','Ustalar yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.','Мастера не загрузились. Проверьте интернет и повторите.','Pros failed to load. Check your connection and try again.'],
+['retry','Qayta urinish','Повторить','Try again'],
+['loading','Ustalar yuklanmoqda…','Загружаем мастеров…','Loading pros…'],
+['noPros','Hozircha bu yo‘nalishda usta yo‘q. Tez orada qo‘shiladi.','Пока нет мастеров по этому направлению. Скоро добавим.','No pros in this category yet. Coming soon.'],
+['verified','Tekshirilgan','Проверен','Verified'],
+['confirmTitle','Tasdiqlash','Подтверждение','Confirm'],
+['confirmSub','Buyurtmani tekshiring','Проверьте заказ','Review your order'],
+['service','Xizmat','Услуга','Service'],
+['pro','Usta','Мастер','Pro'],
+['time','Vaqt','Время','Time'],
+['notEntered','Kiritilmagan','Не указан','Not provided'],
+['price','Narx','Цена','Price'],
+['discount','Chegirma','Скидка','Discount'],
+['total','Jami narx','Итого','Total'],
+['promoLabel','Promo kod (bo‘lsa)','Промокод (если есть)','Promo code (if any)'],
+['promoTitle','Promo kod','Промокод','Promo code'],
+['promoPh','Masalan: HAMUSTA10','Например: HAMUSTA10','E.g. HAMUSTA10'],
+['apply','Qo‘llash','Применить','Apply'],
+['remove','O‘chirish','Убрать','Remove'],
+['applied','qo‘llandi','применён','applied'],
+['promoEnter','Promo kodni kiriting','Введите промокод','Enter a promo code'],
+['promoNoDisc','Bu buyurtmaga chegirma qo‘llanmaydi','К этому заказу скидка не применяется','No discount applies to this order'],
+['promoBad','Promo kod xato','Неверный промокод','Invalid promo code'],
+['promoNotFound','Promo kod topilmadi','Промокод не найден','Promo code not found'],
+['promoUsed','Promo kod avval ishlatilgan','Промокод уже использован','Promo code already used'],
+['promoNet','Tekshirib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.','Не удалось проверить. Проверьте интернет и повторите.','Could not check. Check your connection and try again.'],
+['tgPromo','Promo kod uchun ilovani Telegram ichida oching.','Откройте приложение в Telegram, чтобы использовать промокод.','Open the app in Telegram to use a promo code.'],
+['tgOrder','Buyurtma berish uchun ilovani Telegram ichida oching.','Откройте приложение в Telegram, чтобы сделать заказ.','Open the app in Telegram to place an order.'],
+['payNote','Ish tugagach, mijoz tekshirib to‘laydi. Ish sifatsiz bo‘lsa, pul qaytariladi.','Оплата после завершения работы и проверки клиентом. Если работа некачественная, деньги вернутся.','You pay after the job is done and checked. If the work is poor, you get your money back.'],
+['placeOrder','Buyurtma berish','Заказать','Place order'],
+['sending','Yuborilmoqda…','Отправляется…','Sending…'],
+['orderFail','Buyurtma yuborilmadi. Internetni tekshirib, qayta urinib ko‘ring.','Заказ не отправлен. Проверьте интернет и повторите.','Order failed. Check your connection and try again.'],
+['myOrders','Buyurtmalarim','Мои заказы','My orders'],
+['myOrdersSub','Hozirgi va oldingi buyurtmalar','Текущие и прошлые заказы','Current and past orders'],
+['rejected','Rad etildi','Отклонён','Declined'],
+['noOrders','Hali buyurtma yo‘q. Xizmatlar bo‘limidan birinchi buyurtmani bering.','Заказов пока нет. Сделайте первый заказ в разделе «Услуги».','No orders yet. Place your first order from Services.'],
+['pickService','Xizmat tanlash','Выбрать услугу','Choose a service'],
+['navServices','Xizmatlar','Услуги','Services'],
+['orderNo','Buyurtma №','Заказ №','Order #'],
+['proBusy','Usta hozir band','Мастер сейчас занят','The pro is busy'],
+['proBusyText','Boshqa usta tanlab, qayta buyurtma bering.','Выберите другого мастера и закажите снова.','Choose another pro and order again.'],
+['payment','To‘lov','Оплата','Payment'],
+['payChoose','Telegram chatida usulni tanlang','Выберите способ в чате Telegram','Choose a method in the Telegram chat'],
+['rating','Baho','Оценка','Rating'],
+['notifyNote','Holat o‘zgarganda sizga bot orqali ham xabar yuboramiz.','Об изменении статуса сообщим и в боте.','We will also notify you in the bot when the status changes.'],
+['locBtn','📍 Joylashuvimni yuborish','📍 Отправить мою геолокацию','📍 Share my location'],
+['locFind','Aniqlanmoqda…','Определяем…','Locating…'],
+['locOk','Joylashuv qo‘shildi','Геолокация добавлена','Location added'],
+['locSent','Joylashuv yuborildi','Геолокация отправлена','Location sent'],
+['locErr','Joylashuvni aniqlab bo‘lmadi. Telegram sozlamalarida ruxsat bering yoki manzilni yozing.','Не удалось определить местоположение. Разрешите доступ в настройках Telegram или напишите адрес.','Could not get your location. Allow access in Telegram settings or type the address.'],
+['locNote','Joylashuv ustaga va Hamusta jamoasiga yuboriladi.','Геолокация передаётся мастеру и команде Hamusta.','Your location is shared with the pro and the Hamusta team.'],
+['addrOr','Manzilni yozmasangiz ham bo‘ladi: joylashuvni yuboring.','Адрес можно не писать: достаточно отправить геолокацию.','You can skip typing the address and share your location instead.'],
+['needAddr','Manzil yozing yoki joylashuvni yuboring.','Укажите адрес или отправьте геолокацию.','Enter an address or share your location.'],
+['back','Orqaga','Назад','Back'],
+['s0','Buyurtma yuborildi','Заказ отправлен','Order sent'],
+['s1','Usta qabul qildi','Мастер принял заказ','Pro accepted'],
+['s2','Usta yo‘lda','Мастер в пути','Pro is on the way'],
+['s3','Ish tugadi','Работа завершена','Job done']
+];
+const I={uz:{},ru:{},en:{}};
+TXT.forEach(r=>{I.uz[r[0]]=r[1];I.ru[r[0]]=r[2];I.en[r[0]]=r[3]});
+const LANGS=['uz','ru','en'];
+const LABEL={uz:'UZ',ru:'RU',en:'EN'};
+function initLang(){
+let l='';try{l=localStorage.getItem('hl')||''}catch(e){}
+if(LANGS.indexOf(l)<0){
+const c=((window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user)||{}).language_code||'';
+l=c.slice(0,2)==='ru'?'ru':c.slice(0,2)==='en'?'en':'uz'}
+return l}
+let LANG=initLang();
+const t=k=>{const d=I[LANG]&&I[LANG][k];return d!=null?d:I.uz[k]};
+const tr=o=>o[LANG]||o.uz;
+function setLang(l){LANG=l;try{localStorage.setItem('hl',l)}catch(e){}document.documentElement.lang=l;document.title=t('title');render()}
 const LOGO='<svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#062860"/><path d="M21 38 50 18l29 20v10L50 29 21 48z" fill="#FFC91F"/><path d="M33 40l9-5v14h16V35l9 5v34h-9V58H42v16h-9z" fill="#FFC91F"/></svg>';
+// Xizmat va kategoriya nomlari: serverga doim o‘zbekcha (uz) yuboriladi
 const CATS=[
-{id:'san',n:'Santexnik',i:'🚰',t:'#CFE8FF',items:[['Kran almashtirish',80000],['Quvur tirqishini ta’mirlash',120000],['Bo‘g‘ilgan quvurni ochish',100000],['Unitaz o‘rnatish',200000]]},
-{id:'el',n:'Elektrik',i:'💡',t:'#FFE9A0',items:[['Rozetka o‘rnatish',50000],['Lyustra osish',90000],['Avtomat almashtirish',70000],['Simni tekshirish',120000]]},
-{id:'mz',n:'Muzlatgich',i:'🧊',t:'#C9F3E0',items:[['Diagnostika',60000],['Freon quyish',250000],['Kompressor almashtirish',600000]]},
-{id:'kym',n:'Kir yuvish mashinasi',i:'🧺',t:'#E4D8FF',items:[['Diagnostika',60000],['Nasosni almashtirish',180000],['Taglikni almashtirish',160000]]},
-{id:'kon',n:'Konditsioner',i:'❄️',t:'#FFD3D3',items:[['Tozalash',150000],['O‘rnatish',350000],['Gaz to‘ldirish',250000]]},
-{id:'usta',n:'Boshqa usta',i:'🛠️',t:'#FFD9B8',items:[['Mebel yig‘ish',120000],['Eshik va qulf ta’miri',100000],['Deraza zichlash',90000]]}];
+{id:'san',n:{uz:'Santexnik',ru:'Сантехник',en:'Plumber'},i:'🚰',t:'#CFE8FF',items:[
+[{uz:'Kran almashtirish',ru:'Замена крана',en:'Faucet replacement'},80000],
+[{uz:'Quvur tirqishini ta’mirlash',ru:'Ремонт протечки трубы',en:'Pipe leak repair'},120000],
+[{uz:'Bo‘g‘ilgan quvurni ochish',ru:'Прочистка засора',en:'Unclogging a drain'},100000],
+[{uz:'Unitaz o‘rnatish',ru:'Установка унитаза',en:'Toilet installation'},200000]]},
+{id:'el',n:{uz:'Elektrik',ru:'Электрик',en:'Electrician'},i:'💡',t:'#FFE9A0',items:[
+[{uz:'Rozetka o‘rnatish',ru:'Установка розетки',en:'Socket installation'},50000],
+[{uz:'Lyustra osish',ru:'Монтаж люстры',en:'Chandelier mounting'},90000],
+[{uz:'Avtomat almashtirish',ru:'Замена автомата',en:'Circuit breaker replacement'},70000],
+[{uz:'Simni tekshirish',ru:'Проверка проводки',en:'Wiring inspection'},120000]]},
+{id:'mz',n:{uz:'Muzlatgich',ru:'Холодильник',en:'Refrigerator'},i:'🧊',t:'#C9F3E0',items:[
+[{uz:'Diagnostika',ru:'Диагностика',en:'Diagnostics'},60000],
+[{uz:'Freon quyish',ru:'Заправка фреоном',en:'Refrigerant refill'},250000],
+[{uz:'Kompressor almashtirish',ru:'Замена компрессора',en:'Compressor replacement'},600000]]},
+{id:'kym',n:{uz:'Kir yuvish mashinasi',ru:'Стиральная машина',en:'Washing machine'},i:'🧺',t:'#E4D8FF',items:[
+[{uz:'Diagnostika',ru:'Диагностика',en:'Diagnostics'},60000],
+[{uz:'Nasosni almashtirish',ru:'Замена насоса',en:'Pump replacement'},180000],
+[{uz:'Taglikni almashtirish',ru:'Замена основания',en:'Base replacement'},160000]]},
+{id:'kon',n:{uz:'Konditsioner',ru:'Кондиционер',en:'Air conditioner'},i:'❄️',t:'#FFD3D3',items:[
+[{uz:'Tozalash',ru:'Чистка',en:'Cleaning'},150000],
+[{uz:'O‘rnatish',ru:'Установка',en:'Installation'},350000],
+[{uz:'Gaz to‘ldirish',ru:'Заправка газом',en:'Gas refill'},250000]]},
+{id:'usta',n:{uz:'Boshqa usta',ru:'Другой мастер',en:'Other handyman'},i:'🛠️',t:'#FFD9B8',items:[
+[{uz:'Mebel yig‘ish',ru:'Сборка мебели',en:'Furniture assembly'},120000],
+[{uz:'Eshik va qulf ta’miri',ru:'Ремонт двери и замка',en:'Door and lock repair'},100000],
+[{uz:'Deraza zichlash',ru:'Утепление окна',en:'Window sealing'},90000]]}];
 const KASB={san:'santexnik',el:'elektrik',mz:'muzlatgich',kym:'kir yuvish mashinasi',kon:'konditsioner',usta:'boshqa'};
+const TIMES=[{uz:'Hozir',ru:'Сейчас',en:'Now'},{uz:'Bugun kechqurun',ru:'Сегодня вечером',en:'This evening'},{uz:'Ertaga',ru:'Завтра',en:'Tomorrow'}];
+const PAYS={naqd:{uz:'naqd',ru:'наличные',en:'cash'},karta:{uz:'karta',ru:'карта',en:'card'}};
+// Serverdan kelgan (o‘zbekcha) matnlarni tilga o‘giradi
+const ITEMS={};CATS.forEach(c=>c.items.forEach(it=>{ITEMS[it[0].uz]=it[0]}));
+const itemT=x=>ITEMS[x]?tr(ITEMS[x]):x;
+const kasbT=k=>{const c=CATS.find(c=>KASB[c.id]===k);return c?tr(c.n):k};
+const timeT=v=>{const x=TIMES.find(q=>q.uz===v);return x?tr(x):v};
+const payT=p=>PAYS[p]?tr(PAYS[p]):p;
+const addrT=a=>a==='Manzil kiritilmagan'?t('notEntered'):a==='Joylashuv yuborildi'?t('locSent'):a;
+const addrShow=()=>{const a=(S.addr||'').trim();return a?(S.loc?a+' · 📍':a):(S.loc?'📍 '+t('locSent'):t('notEntered'))};
+const perrT=m=>/topilmadi/i.test(m||'')?t('promoNotFound'):/ishlatilgan/i.test(m||'')?t('promoUsed'):(m||t('promoBad'));
+const nSvc=n=>LANG==='ru'?n+' '+((n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'услуги':'услуг'):LANG==='en'?n+' services':n+' xizmat';
+const steps=()=>[t('s0'),t('s1'),t('s2'),t('s3')];
 let UST=null;
-const STEPS=['Buyurtma yuborildi','Usta qabul qildi','Usta yo‘lda','Ish tugadi'];
-const S={tab:'home',view:'home',cat:null,item:null,time:'Hozir',note:'',addr:'',usta:null,orders:[],cur:null};
+const S={tab:'home',view:'home',cat:null,item:null,time:'Hozir',note:'',addr:'',usta:null,orders:[],cur:null,promoCode:'',promoOk:null,promoErr:'',promoBusy:false,loc:null,locBusy:false,locErr:''};
 const $=document.getElementById('app');
-const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' so‘m';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+t('cur');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function go(v,extra){Object.assign(S,extra||{});S.view=v;render();window.scrollTo(0,0)}
-function tab(t){S.tab=t;S.view=t==='home'?'home':'orders';if(t!=='home')loadOrders();render();window.scrollTo(0,0)}
+function tab(x){S.tab=x;S.view=x==='home'?'home':'orders';if(x!=='home')loadOrders();render();window.scrollTo(0,0)}
 function pickCat(id){S.cat=CATS.find(c=>c.id===id);go('svc')}
-function pickItem(i){S.item=S.cat.items[i];go('form')}
-function setTime(t){S.time=t;render()}
+function pickItem(i){S.item=S.cat.items[i];S.promoOk=null;S.promoErr='';go('form')}
+function setTime(v){S.time=v;render()}
 function pickUsta(i){const u=UST[i];S.usta={n:u.ism,k:u.kasb,i:u.i};go('confirm')}
 async function loadUstalar(){UST=null;S.err=false;go('ustalar');try{const r=await fetch(API+'/ustalar');if(!r.ok)throw 0;UST=await r.json()}catch(e){S.err=true}render()}
 const API='https://hamusta-server.onrender.com';
@@ -106,33 +248,78 @@ const say=m=>TG&&TG.showAlert?TG.showAlert(m):alert(m);
 let OSIG='';
 async function loadOrders(){if(!TG||!TG.initData)return;try{const r=await fetch(API+'/myorders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})});if(!r.ok)return;const d=await r.json();const sig=JSON.stringify(d.orders);if(sig===OSIG)return;OSIG=sig;S.orders=d.orders;if(S.cur)S.cur=S.orders.find(x=>x.id===S.cur.id)||S.cur;if(S.view==='orders'||S.view==='track')render()}catch(e){}}
 setInterval(()=>{if(S.view==='orders'||S.view==='track')loadOrders()},8000);
+// Joylashuv: Telegram LocationManager, bo‘lmasa brauzer geolocation
+function locFail(){S.locBusy=false;S.locErr=t('locErr');render()}
+function locDone(la,lo){S.loc={lat:Math.round(la*1e5)/1e5,lon:Math.round(lo*1e5)/1e5};S.locBusy=false;S.locErr='';render()}
+function geoFallback(){if(!navigator.geolocation)return locFail();navigator.geolocation.getCurrentPosition(p=>locDone(p.coords.latitude,p.coords.longitude),locFail,{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+function getLoc(){
+if(S.locBusy)return;
+S.locBusy=true;S.locErr='';render();
+setTimeout(()=>{if(S.locBusy)locFail()},20000);
+const LM=TG&&TG.LocationManager;
+if(LM&&LM.init){
+try{LM.init(()=>{
+if(!LM.isLocationAvailable)return geoFallback();
+LM.getLocation(l=>{if(l&&typeof l.latitude==='number')locDone(l.latitude,l.longitude);else locFail()})
+})}catch(e){geoFallback()}
+}else geoFallback();
+}
+function clearLoc(){S.loc=null;S.locErr='';render()}
+function toPros(){if(!(S.addr||'').trim()&&!S.loc){say(t('needAddr'));return}loadUstalar()}
+// Promo kod: kod faqat serverda tekshiriladi
+async function applyPromo(){
+if(S.promoBusy)return;
+const code=(S.promoCode||'').trim();
+if(!code){S.promoErr=t('promoEnter');render();return}
+if(!TG||!TG.initData){say(t('tgPromo'));return}
+S.promoBusy=true;S.promoErr='';render();
+try{
+const r=await fetch(API+'/promo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,code:code,price:S.item[1]})});
+const d=await r.json().catch(()=>({}));
+if(d.ok&&d.disc>0){S.promoOk={code:code.toUpperCase(),disc:d.disc,final:d.final};S.promoErr=''}
+else{S.promoOk=null;S.promoErr=d.ok?t('promoNoDisc'):perrT(d.error)}
+}catch(e){S.promoOk=null;S.promoErr=t('promoNet')}
+S.promoBusy=false;render();
+}
+function clearPromo(){S.promoOk=null;S.promoCode='';S.promoErr='';render()}
 async function order(){
 if(S.sending)return;
-if(!TG||!TG.initData){say('Buyurtma berish uchun ilovani Telegram ichida oching.');return}
+if(!TG||!TG.initData){say(t('tgOrder'));return}
 S.sending=true;render();
-const addr=S.addr||'Manzil kiritilmagan';
+const addr=(S.addr||'').trim()||(S.loc?'Joylashuv yuborildi':'Manzil kiritilmagan');
 try{
-const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,order:{cat:S.cat.n,item:S.item[0],price:S.item[1],usta:S.usta.n,ustaIdx:S.usta.i,time:S.time,addr:addr,note:S.note}})});
-if(!r.ok)throw new Error('server');const d=await r.json();
-S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.tab='orders';S.sending=false;go('track');
-}catch(e){S.sending=false;render();say('Buyurtma yuborilmadi. Internetni tekshirib, qayta urinib ko‘ring.')}
+const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,order:{cat:S.cat.n.uz,item:S.item[0].uz,price:S.item[1],usta:S.usta.n,ustaIdx:S.usta.i,time:S.time,addr:addr,note:S.note,promo:S.promoOk?S.promoOk.code:'',loc:S.loc}})});
+const d=await r.json().catch(()=>({}));
+if(!r.ok){
+if(S.promoOk&&/promo/i.test(d.error||'')){S.sending=false;S.promoOk=null;S.promoErr=perrT(d.error);render();say(perrT(d.error));return}
+throw new Error('server')}
+S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.promoOk=null;S.promoCode='';S.promoErr='';S.loc=null;S.tab='orders';S.sending=false;go('track');
+}catch(e){S.sending=false;render();say(t('orderFail'))}
 }
 function next(){if(S.cur.step<3)S.cur.step++;render()}
 function rate(n){S.cur.rate=n;render()}
 function pay(){S.cur.paid=true;render()}
 function openOrder(i){S.cur=S.orders[i];go('track')}
 function back(){const m={svc:'home',form:'svc',ustalar:'form',confirm:'ustalar',track:'orders'};go(m[S.view]||'home')}
-function header(t,sub,showBack){return `<header>${showBack?'<button class="back" onclick="back()" aria-label="Orqaga">←</button>':LOGO}<div><b>${t}</b><small>${sub}</small></div></header>`}
-function nav(){return `<nav><button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span>🏠</span>Xizmatlar</button><button class="${S.tab==='orders'?'on':''}" onclick="tab('orders')"><span>📋</span>Buyurtmalarim${S.orders.length?' ('+S.orders.length+')':''}</button></nav>`}
+function langBar(){return `<div class="lang">${LANGS.map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')" aria-label="${LABEL[l]}">${LABEL[l]}</button>`).join('')}</div>`}
+function header(ttl,sub,showBack){return `<header>${showBack?`<button class="back" onclick="back()" aria-label="${t('back')}">←</button>`:LOGO}<div><b>${ttl}</b><small>${sub}</small></div>${langBar()}</header>`}
+function nav(){return `<nav><button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span>🏠</span>${t('navServices')}</button><button class="${S.tab==='orders'?'on':''}" onclick="tab('orders')"><span>📋</span>${t('myOrders')}${S.orders.length?' ('+S.orders.length+')':''}</button></nav>`}
+function locBlock(){
+if(S.loc)return `<div class="pok" style="margin-top:10px"><span>📍 <b>${t('locOk')}</b></span><button onclick="clearLoc()">${t('remove')}</button></div><p class="muted" style="margin:6px 2px 0">${t('locNote')}</p>`;
+return `<button class="btn alt" style="margin-top:10px;padding:13px;font-size:15px" onclick="getLoc()" ${S.locBusy?'disabled':''}>${S.locBusy?t('locFind'):t('locBtn')}</button>${S.locErr?`<div class="perr">${esc(S.locErr)}</div>`:`<p class="muted" style="margin:6px 2px 0">${t('addrOr')}</p>`}`}
+function promoBlock(){
+if(S.promoOk)return `<label>${t('promoTitle')}</label><div class="pok"><span>🎁 <b>${esc(S.promoOk.code)}</b> ${t('applied')}</span><button onclick="clearPromo()">${t('remove')}</button></div>`;
+return `<label for="p">${t('promoLabel')}</label><div class="prow"><input id="p" value="${esc(S.promoCode)}" placeholder="${esc(t('promoPh'))}" autocapitalize="characters" autocomplete="off" oninput="S.promoCode=this.value"><button class="btn alt" onclick="applyPromo()" ${S.promoBusy?'disabled':''}>${S.promoBusy?'…':t('apply')}</button></div>${S.promoErr?`<div class="perr">${esc(S.promoErr)}</div>`:''}`}
 function render(){let h='',v=S.view;
-if(v==='home'){h=header('Hamusta','Hamma usta bir joyda')+`<main><div class="hero"><b>Usta 10 daqiqada eshigingizda</b><p>Narx oldindan aniq, ish uchun kafolat.</p><i>🛠️</i></div><h1>Qanday usta kerak?</h1><div class="grid">${CATS.map(c=>`<button class="cat" style="--t:${c.t}" onclick="pickCat('${c.id}')"><span>${c.i}</span><b>${c.n}</b><small>${c.items.length} xizmat</small></button>`).join('')}</div><h2>Nega Hamusta</h2><div class="trust"><div><em>✅</em>Tekshirilgan ustalar</div><div><em>💰</em>Narx oldindan aniq</div><div><em>🛡</em>Ish uchun kafolat</div><div><em>⭐</em>Ish tugagach baho</div></div></main>`}
-if(v==='svc'){h=header(S.cat.n,'Aniq narxlar',1)+`<main><h1>Xizmatni tanlang</h1>${S.cat.items.map((it,i)=>`<button class="row" onclick="pickItem(${i})"><div><b>${it[0]}</b><div class="muted">Kafolat: 14 kun</div></div><div class="price">${fmt(it[1])}</div></button>`).join('')}</main>`}
-if(v==='form'){h=header('Buyurtma','Qisqa ma’lumot kiriting',1)+`<main><div class="sum"><p><b>${esc(S.item[0])}</b><span class="price">${fmt(S.item[1])}</span></p><p class="muted">${S.cat.n}</p></div><label for="a">Manzil</label><input id="a" value="${esc(S.addr)}" placeholder="Masalan: Chilonzor, 9-kvartal, 12-uy" oninput="S.addr=this.value"><label for="n">Muammoni yozing (ixtiyoriy)</label><textarea id="n" placeholder="Nima buzilgan?" oninput="S.note=this.value">${esc(S.note)}</textarea><label>Qachon kerak?</label><div class="chips">${['Hozir','Bugun kechqurun','Ertaga'].map(t=>`<button class="chip ${S.time===t?'on':''}" onclick="setTime('${t}')">${t}</button>`).join('')}</div><button class="btn" onclick="loadUstalar()">Ustalarni ko‘rish</button></main>`}
-if(v==='ustalar'){const k=KASB[S.cat.id];const L=UST?UST.map((u,i)=>[u,i]).filter(x=>x[0].kasb===k):[];h=header('Ustalar','Tekshirilgan ustalar',1)+`<main>${S.err?'<div class="empty"><span>📡</span><p class="muted">Ustalar yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.</p></div><button class="btn" onclick="loadUstalar()">Qayta urinish</button>':!UST?'<div class="empty"><span>⏳</span><p class="muted">Ustalar yuklanmoqda…</p></div>':L.length?L.map(([u,i])=>`<button class="row" onclick="pickUsta(${i})"><div class="usta"><div class="ava">${esc(u.ism[0])}</div><div><b>${esc(u.ism)}</b> <span class="badge">Tekshirilgan</span><div class="muted">${esc(u.kasb)}</div></div></div></button>`).join(''):'<div class="empty"><span>🔍</span><p class="muted">Hozircha bu yo‘nalishda usta yo‘q. Tez orada qo‘shiladi.</p></div>'}</main>`}
-if(v==='confirm'){h=header('Tasdiqlash','Buyurtmani tekshiring',1)+`<main><div class="sum"><p><span>Xizmat</span><b>${esc(S.item[0])}</b></p><p><span>Usta</span><b>${S.usta.n}</b></p><p><span>Vaqt</span><b>${S.time}</b></p><p><span>Manzil</span><b>${esc(S.addr||'Kiritilmagan')}</b></p><p><span>Jami narx</span><b class="price">${fmt(S.item[1])}</b></p></div><p class="muted">Ish tugagach, mijoz tekshirib to‘laydi. Ish sifatsiz bo‘lsa, pul qaytariladi.</p><button class="btn" onclick="order()" ${S.sending?'disabled':''}>${S.sending?'Yuborilmoqda…':'Buyurtma berish'}</button></main>`}
-if(v==='orders'){h=header('Buyurtmalarim','Hozirgi va oldingi buyurtmalar')+`<main>${S.orders.length?S.orders.map((o,i)=>`<button class="row" onclick="openOrder(${i})"><div><b>${esc(o.item)}</b><div class="muted">${esc(o.usta)} · ${o.rej?'Rad etildi':STEPS[o.step]}</div></div><div class="price">${fmt(o.price)}</div></button>`).join(''):'<div class="empty"><span>📋</span><p class="muted">Hali buyurtma yo‘q. Xizmatlar bo‘limidan birinchi buyurtmani bering.</p></div><button class="btn" onclick="tab(\'home\')">Xizmat tanlash</button>'}</main>`}
-if(v==='track'){const o=S.cur;h=header('Buyurtma №'+o.id,esc(o.item),1)+`<main><div class="sum"><div class="usta"><div class="ava">${esc(o.usta[0])}</div><div><b>${esc(o.usta)}</b><div class="muted">${esc(o.kasb)} · ${esc(o.addr)}</div></div></div></div>${o.rej?'<div class="sum" style="margin-top:14px"><b>❌ Usta hozir band</b><p class="muted">Boshqa usta tanlab, qayta buyurtma bering.</p></div>':`<ul class="steps">${STEPS.map((s,i)=>`<li class="${i<o.step||(i===3&&o.step===3)?'done':i===o.step?'now':''}"><i>${i<=o.step&&(i<o.step||o.step===3)?'✓':i+1}</i>${s}</li>`).join('')}</ul>`}<div class="sum"><p><span>Narx</span><b class="price">${fmt(o.price)}</b></p>${o.step===3?`<p><span>To‘lov</span><b>${o.pay?'✅ '+o.pay:'Telegram chatida usulni tanlang'}</b></p>${o.rate?`<p><span>Baho</span><b>${'⭐'.repeat(o.rate)}</b></p>`:''}`:''}</div><p class="muted">Holat o‘zgarganda sizga bot orqali ham xabar yuboramiz.</p></main>`}
+if(v==='home'){h=header('Hamusta',t('brandSub'))+`<main><div class="hero"><b>${t('heroTitle')}</b><p>${t('heroText')}</p><i>🛠️</i></div><h1>${t('whichPro')}</h1><div class="grid">${CATS.map(c=>`<button class="cat" style="--t:${c.t}" onclick="pickCat('${c.id}')"><span>${c.i}</span><b>${tr(c.n)}</b><small>${nSvc(c.items.length)}</small></button>`).join('')}</div><h2>${t('whyUs')}</h2><div class="trust"><div><em>✅</em>${t('trust1')}</div><div><em>💰</em>${t('trust2')}</div><div><em>🛡</em>${t('trust3')}</div><div><em>⭐</em>${t('trust4')}</div></div></main>`}
+if(v==='svc'){h=header(tr(S.cat.n),t('exactPrices'),1)+`<main><h1>${t('chooseService')}</h1>${S.cat.items.map((it,i)=>`<button class="row" onclick="pickItem(${i})"><div><b>${tr(it[0])}</b><div class="muted">${t('warranty')}</div></div><div class="price">${fmt(it[1])}</div></button>`).join('')}</main>`}
+if(v==='form'){h=header(t('orderTitle'),t('orderSub'),1)+`<main><div class="sum"><p><b>${esc(tr(S.item[0]))}</b><span class="price">${fmt(S.item[1])}</span></p><p class="muted">${tr(S.cat.n)}</p></div><label for="a">${t('address')}</label><input id="a" value="${esc(S.addr)}" placeholder="${esc(t('addrPh'))}" oninput="S.addr=this.value">${locBlock()}<label for="n">${t('problem')}</label><textarea id="n" placeholder="${esc(t('problemPh'))}" oninput="S.note=this.value">${esc(S.note)}</textarea><label>${t('when')}</label><div class="chips">${TIMES.map(x=>`<button class="chip ${S.time===x.uz?'on':''}" onclick="setTime('${x.uz}')">${tr(x)}</button>`).join('')}</div><button class="btn" onclick="toPros()">${t('seePros')}</button></main>`}
+if(v==='ustalar'){const k=KASB[S.cat.id];const L=UST?UST.map((u,i)=>[u,i]).filter(x=>x[0].kasb===k):[];h=header(t('prosTitle'),t('trust1'),1)+`<main>${S.err?`<div class="empty"><span>📡</span><p class="muted">${t('loadFail')}</p></div><button class="btn" onclick="loadUstalar()">${t('retry')}</button>`:!UST?`<div class="empty"><span>⏳</span><p class="muted">${t('loading')}</p></div>`:L.length?L.map(([u,i])=>`<button class="row" onclick="pickUsta(${i})"><div class="usta"><div class="ava">${esc(u.ism[0])}</div><div><b>${esc(u.ism)}</b> <span class="badge">${t('verified')}</span><div class="muted">${esc(kasbT(u.kasb))}</div></div></div></button>`).join(''):`<div class="empty"><span>🔍</span><p class="muted">${t('noPros')}</p></div>`}</main>`}
+if(v==='confirm'){const fin=S.promoOk?S.promoOk.final:S.item[1];h=header(t('confirmTitle'),t('confirmSub'),1)+`<main><div class="sum"><p><span>${t('service')}</span><b>${esc(tr(S.item[0]))}</b></p><p><span>${t('pro')}</span><b>${esc(S.usta.n)}</b></p><p><span>${t('time')}</span><b>${timeT(S.time)}</b></p><p><span>${t('address')}</span><b>${esc(addrShow())}</b></p>${S.promoOk?`<p><span>${t('price')}</span><b>${fmt(S.item[1])}</b></p><p><span>${t('discount')}</span><b style="color:var(--ok)">−${fmt(S.promoOk.disc)}</b></p>`:''}<p><span>${t('total')}</span><b class="price">${fmt(fin)}</b></p></div>${promoBlock()}<p class="muted">${t('payNote')}</p><button class="btn" onclick="order()" ${S.sending?'disabled':''}>${S.sending?t('sending'):t('placeOrder')}</button></main>`}
+if(v==='orders'){h=header(t('myOrders'),t('myOrdersSub'))+`<main>${S.orders.length?S.orders.map((o,i)=>`<button class="row" onclick="openOrder(${i})"><div><b>${esc(itemT(o.item))}</b><div class="muted">${esc(o.usta)} · ${o.rej?t('rejected'):steps()[o.step]}</div></div><div class="price">${fmt(o.price)}</div></button>`).join(''):`<div class="empty"><span>📋</span><p class="muted">${t('noOrders')}</p></div><button class="btn" onclick="tab('home')">${t('pickService')}</button>`}</main>`}
+if(v==='track'){const o=S.cur;h=header(t('orderNo')+o.id,esc(itemT(o.item)),1)+`<main><div class="sum"><div class="usta"><div class="ava">${esc(o.usta[0])}</div><div><b>${esc(o.usta)}</b><div class="muted">${esc(kasbT(o.kasb))} · ${esc(addrT(o.addr))}</div></div></div></div>${o.rej?`<div class="sum" style="margin-top:14px"><b>❌ ${t('proBusy')}</b><p class="muted">${t('proBusyText')}</p></div>`:`<ul class="steps">${steps().map((s,i)=>`<li class="${i<o.step||(i===3&&o.step===3)?'done':i===o.step?'now':''}"><i>${i<=o.step&&(i<o.step||o.step===3)?'✓':i+1}</i>${s}</li>`).join('')}</ul>`}<div class="sum"><p><span>${t('price')}</span><b class="price">${fmt(o.price)}</b></p>${o.disc?`<p><span>🎁 ${esc(o.promo||'')}</span><b style="color:var(--ok)">−${fmt(o.disc)}</b></p>`:''}${o.step===3?`<p><span>${t('payment')}</span><b>${o.pay?'✅ '+esc(payT(o.pay)):t('payChoose')}</b></p>${o.rate?`<p><span>${t('rating')}</span><b>${'⭐'.repeat(o.rate)}</b></p>`:''}`:''}</div><p class="muted">${t('notifyNote')}</p></main>`}
 $.innerHTML=h+nav()}
+document.documentElement.lang=LANG;document.title=t('title');
 if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#FFC91F')}catch(e){}}
 render();
 loadOrders();
