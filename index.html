@@ -65,7 +65,6 @@ textarea{min-height:90px;resize:vertical}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .chip.on{background:var(--yellow);border-color:var(--yellow);color:#0B1B3A}
-/* Yangi Manzil tanlash (Tablar) uslubi */
 .loc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line);padding:4px;border-radius:16px;margin-bottom:10px}
 .loc-tabs button{border:0;background:transparent;color:var(--muted);padding:10px 8px;border-radius:12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .loc-tabs button.on{background:var(--card);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.08)}
@@ -103,7 +102,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <body>
 <div id="app"></div>
 <script>
-// ===== Tillar: uz (asosiy), ru, en =====
 const TXT=[
 ['title','Hamusta: usta va texnika ta’miri','Hamusta: мастера и ремонт техники','Hamusta: home repair pros'],
 ['cur','so‘m','сум','UZS'],
@@ -275,7 +273,6 @@ const timeT=v=>{const x=TIMES.find(q=>q.uz===v);return x?tr(x):v};
 const payT=p=>PAYS[p]?tr(PAYS[p]):p;
 const addrT=a=>a==='Manzil kiritilmagan'?t('notEntered'):a==='Joylashuv yuborildi'?t('locSent'):a;
 
-// Tasdiqlash sahifasida manzil qanday ko'rinishini aniqlaydi
 const addrShow=()=>{
   const a=(S.addr||'').trim();
   const g=(S.locAddr||'').trim();
@@ -293,7 +290,6 @@ const nSvc=n=>LANG==='ru'?n+' '+((n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'ус
 const steps=()=>[t('s0'),t('s1'),t('s2'),t('s3')];
 let UST=null;
 
-// S holatiga locMode ('manual' yoki 'gps') va locAddr (aniqlangan ko'cha nomi) qo'shildi
 const S={tab:'home',view:'home',cat:null,item:null,time:'Hozir',note:'',addr:'',usta:null,orders:[],cur:null,promoCode:'',promoOk:null,promoErr:'',promoBusy:false,locMode:'manual',loc:null,locAddr:'',locBusy:false,locErr:''};
 const $=document.getElementById('app');
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+t('cur');
@@ -336,6 +332,7 @@ if(S.view==='orders')render()
 }
 OBUSY=false}
 setInterval(()=>{if(S.view==='orders'||S.view==='track')loadOrders(true)},8000);
+
 // ===== BONUS VA REFERAL =====
 S.bonus=null;S.bState='loading';S.useBonus=false;S.copied=false;
 let BSIG='',BBUSY=false;
@@ -360,7 +357,6 @@ if(S.view==='bonus')render()
 }
 BBUSY=false}
 setInterval(()=>{if(S.view==='bonus')loadBonus(true)},15000);
-// Buyurtmada ishlatiladigan bonus (server bilan bir xil hisob: narxning cap% idan promo chegirmasini ayirib)
 function bonusUse(){if(!S.bonus||!S.item)return 0;const cap=Math.round(S.item[1]*(S.bonus.cap||10)/100);const pd=S.promoOk?S.promoOk.disc:0;return Math.max(0,Math.min(S.bonus.balance,cap-pd))}
 function bonusBlock(){const u=bonusUse();if(!u)return '';return `<div class="bon"><div><b>🎁 ${t('useBonus')}</b><div class="muted">${t('bonusBal')}: ${fmt(S.bonus.balance)}</div></div><button class="chip ${S.useBonus?'on':''}" onclick="S.useBonus=!S.useBonus;render()">−${fmt(u)}</button></div>`}
 function shareRef(){const l=S.bonus&&S.bonus.link;if(!l)return;const url='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(t('refShareText'));if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,'_blank')}
@@ -381,13 +377,11 @@ return `<div class="bal"><small>${t('bonusBal')}</small><b>${fmt(b.balance)}</b>
 <h2>${t('friendsTitle')}</h2>${fr}
 ${hi?`<h2 style="margin-top:18px">${t('histTitle')}</h2>${hi}`:''}`}
 
-
 // ===== JOYLASHUV (LOKATSIYA) FUNKSIYALARI =====
 function setLocMode(m){
   S.locMode=m;
   S.locErr='';
   render();
-  // Agar GPS rejimi tanlansa va hali lokatsiya olinmagan bo'lsa, darhol aniqlashni boshlaydi
   if(m==='gps' && !S.loc && !S.locBusy){
     getLoc();
   }
@@ -395,7 +389,6 @@ function setLocMode(m){
 
 function locFail(){S.locBusy=false;S.locErr=t('locErr');render()}
 
-// Koordinatalardan ko'cha/tuman nomini avtomatik aniqlash (Reverse Geocoding)
 async function fetchAddressName(lat, lon){
   try{
     const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${LANG}`);
@@ -483,7 +476,6 @@ if(S.sending)return;
 if(!TG||!TG.initData){say(t('tgOrder'));return}
 S.sending=true;render();
 
-// Serverga yuboriladigan yakuniy manzil matnini shakllantirish
 let finalAddr = (S.addr||'').trim();
 if(S.locMode==='gps' && S.loc){
   if(S.locAddr && finalAddr) finalAddr = `${S.locAddr} (${finalAddr})`;
@@ -502,24 +494,18 @@ throw new Error('server')}
 if(S.bonus&&d.order.bon)S.bonus.balance=Math.max(0,S.bonus.balance-d.order.bon);S.useBonus=false;setTimeout(()=>loadBonus(true),1500);S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.promoOk=null;S.promoCode='';S.promoErr='';S.loc=null;S.locAddr='';S.tab='orders';S.sending=false;go('track');
 }catch(e){S.sending=false;render();say(t('orderFail'))}
 }
-function next(){if(S.cur.step<3)S.cur.step++;render()}
-function rate(n){S.cur.rate=n;render()}
-function pay(){S.cur.paid=true;render()}
 function openOrder(i){S.cur=S.orders[i];go('track')}
 function back(){const m={svc:'home',form:'svc',ustalar:'form',confirm:'ustalar',track:'orders'};go(m[S.view]||'home')}
 function langBar(){return `<div class="lang">${LANGS.map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')" aria-label="${LABEL[l]}">${LABEL[l]}</button>`).join('')}</div>`}
 function header(ttl,sub,showBack){return `<header>${showBack?`<button class="back" onclick="back()" aria-label="${t('back')}">←</button>`:LOGO}<div><b>${ttl}</b><small>${sub}</small></div>${langBar()}</header>`}
 function nav(){return `<nav><button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span>🏠</span>${t('navServices')}</button><button class="${S.tab==='orders'?'on':''}" onclick="tab('orders')"><span>📋</span>${t('myOrders')}${S.orders.length?' ('+S.orders.length+')':''}</button><button class="${S.tab==='bonus'?'on':''}" onclick="tab('bonus')"><span>🎁</span>${t('navBonus')}</button></nav>`}
 
-// Yangilangan Manzil va Lokatsiya bloki
 function addressSection(){
   const isGps = S.locMode === 'gps';
   let body = '';
   if(!isGps){
-    // 1. Qo'lda kiritish rejimi
     body = `<input id="a" value="${esc(S.addr)}" placeholder="${esc(t('addrPh'))}" oninput="S.addr=this.value">`;
   } else {
-    // 2. GPS lokatsiya rejimi
     if(S.loc){
       body = `<div class="loc-card">
         <div class="pok">
