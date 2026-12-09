@@ -85,6 +85,16 @@ nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;
 nav button{flex:1;background:none;border:0;border-radius:20px;padding:9px 0 8px;font:inherit;font-weight:800;font-size:12px;color:rgba(255,255,255,.7);cursor:pointer}
 nav button.on{background:var(--yellow);color:#0B1B3A}
 nav button span{display:block;font-size:20px}
+.bal{background:var(--navy);color:#fff;border-radius:22px;padding:18px;margin-bottom:16px}
+.bal small{display:block;opacity:.8;font-weight:700;font-size:13px}
+.bal b{display:block;font-size:32px;font-weight:900;color:var(--yellow);margin:4px 0 6px}
+.card2{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.lbox{background:var(--sheet);border:2px dashed var(--line);border-radius:14px;padding:12px;word-break:break-all;font-size:13px;font-weight:800;margin:10px 0 12px}
+.two{display:flex;gap:10px}.two .btn{margin-top:0;font-size:15px;padding:14px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:14px;font-weight:800}
+.plus{color:var(--ok);font-weight:900;white-space:nowrap}.minus{color:var(--err);font-weight:900;white-space:nowrap}
+.how{margin:8px 0 18px;padding-left:20px;line-height:1.5;font-weight:700}
+.bon{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:var(--shadow)}
 .empty{text-align:center;padding:30px 10px}.empty span{font-size:56px;display:block;margin-bottom:8px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
@@ -156,6 +166,39 @@ const TXT=[
 ['myOrders','Buyurtmalarim','Мои заказы','My orders'],
 ['myOrdersSub','Hozirgi va oldingi buyurtmalar','Текущие и прошлые заказы','Current and past orders'],
 ['rejected','Rad etildi','Отклонён','Declined'],
+['navBonus','Bonus','Бонусы','Bonuses'],
+['bonusTitle','Bonuslar','Бонусы','Bonuses'],
+['bonusSub','Do‘st taklif qiling va bonus yig‘ing','Приглашайте друзей и копите бонусы','Invite friends and earn bonuses'],
+['bonusBal','Bonus hisobingiz','Ваш бонусный счёт','Your bonus balance'],
+['bonusEarned','Jami topilgan','Всего заработано','Total earned'],
+['bonusRule','Har bir buyurtmada narxning %P%% igacha bonus bilan qoplash mumkin.','В каждом заказе бонусами можно покрыть до %P%% стоимости.','Bonuses can cover up to %P%% of each order.'],
+['refTitle','Do‘stingizni taklif qiling','Пригласите друга','Invite a friend'],
+['refText','Do‘stingiz sizning havolangiz orqali kirib, birinchi buyurtmasini tugatsa, ikkalangiz ham %B% bonus olasiz.','Когда друг зайдёт по вашей ссылке и завершит первый заказ, вы оба получите по %B% бонусов.','When your friend joins with your link and completes a first order, you both get %B% in bonuses.'],
+['refShare','Ulashish','Поделиться','Share'],
+['refCopy','Nusxalash','Копировать','Copy'],
+['refCopied','Nusxalandi ✓','Скопировано ✓','Copied ✓'],
+['refShareText','Hamusta orqali uyingizga ustani tez chaqiring! Mening havolam orqali kiring va bonus oling:','Вызывайте мастера домой через Hamusta! Заходите по моей ссылке и получите бонус:','Call a home pro fast with Hamusta! Join with my link and get a bonus:'],
+['limitNote','Taklif bonusi eng ko‘pi bilan %M% ta do‘st uchun beriladi.','Бонус за приглашение начисляется максимум за %M% друзей.','The invite bonus is paid for up to %M% friends.'],
+['howTitle','Qanday ishlaydi?','Как это работает?','How it works'],
+['how1','Havolani do‘stingizga yuboring','Отправьте ссылку другу','Send the link to a friend'],
+['how2','Do‘stingiz botga kirib, birinchi buyurtmasini beradi','Друг заходит в бот и делает первый заказ','Your friend opens the bot and places a first order'],
+['how3','Buyurtma tugagach, ikkalangizga bonus tushadi','Когда заказ выполнен, бонус получаете вы оба','When the job is done, you both get the bonus'],
+['friendsTitle','Takliflarim','Мои приглашения','My invites'],
+['friendsNone','Hali hech kim taklif qilinmagan.','Пока никого не приглашали.','No invites yet.'],
+['friendDone','✅ Buyurtma tugadi','✅ Заказ выполнен','✅ Job done'],
+['friendWait','⏳ Kutilmoqda','⏳ Ожидается','⏳ Pending'],
+['histTitle','Bonus tarixi','История бонусов','Bonus history'],
+['hWelcome','🎁 Birinchi buyurtma bonusi','🎁 Бонус за первый заказ','🎁 First order bonus'],
+['hRef','👥 Do‘st taklifi uchun','👥 За приглашение друга','👥 Friend invite'],
+['hUse','🛍 Buyurtmada ishlatildi','🛍 Потрачено на заказ','🛍 Used on an order'],
+['hRefund','↩️ Bonus qaytarildi','↩️ Бонус возвращён','↩️ Bonus refunded'],
+['useBonus','Bonusdan foydalanish','Использовать бонус','Use bonus'],
+['bonusWord','Bonus','Бонус','Bonus'],
+['bonusFail','Bonuslarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.','Не удалось загрузить бонусы. Проверьте интернет и повторите.','Could not load bonuses. Check your connection and try again.'],
+['bonusLoading','Bonuslar yuklanmoqda…','Загружаем бонусы…','Loading bonuses…'],
+['bonusTg','Bonuslar uchun ilovani Telegram ichida oching.','Откройте приложение в Telegram, чтобы увидеть бонусы.','Open the app in Telegram to see your bonuses.'],
+['ordersLoading','Buyurtmalar yuklanmoqda…','Загружаем заказы…','Loading your orders…'],
+['ordersFail','Buyurtmalarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.','Не удалось загрузить заказы. Проверьте интернет и повторите.','Could not load your orders. Check your connection and try again.'],
 ['noOrders','Hali buyurtma yo‘q. Xizmatlar bo‘limidan birinchi buyurtmani bering.','Заказов пока нет. Сделайте первый заказ в разделе «Услуги».','No orders yet. Place your first order from Services.'],
 ['pickService','Xizmat tanlash','Выбрать услугу','Choose a service'],
 ['navServices','Xizmatlar','Услуги','Services'],
@@ -256,18 +299,88 @@ const $=document.getElementById('app');
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+t('cur');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function go(v,extra){Object.assign(S,extra||{});S.view=v;render();window.scrollTo(0,0)}
-function tab(x){S.tab=x;S.view=x==='home'?'home':'orders';if(x!=='home')loadOrders();render();window.scrollTo(0,0)}
+function tab(x){S.tab=x;S.view=x==='home'?'home':x==='bonus'?'bonus':'orders';if(x==='orders')loadOrders();if(x==='bonus')loadBonus();render();window.scrollTo(0,0)}
 function pickCat(id){S.cat=CATS.find(c=>c.id===id);go('svc')}
 function pickItem(i){S.item=S.cat.items[i];S.promoOk=null;S.promoErr='';go('form')}
 function setTime(v){S.time=v;render()}
-function pickUsta(i){const u=UST[i];S.usta={n:u.ism,k:u.kasb,i:u.i};go('confirm')}
+function pickUsta(i){const u=UST[i];S.usta={n:u.ism,k:u.kasb,i:u.i};S.useBonus=false;go('confirm');loadBonus(true)}
 async function loadUstalar(){UST=null;S.err=false;go('ustalar');try{const r=await fetch(API+'/ustalar');if(!r.ok)throw 0;UST=await r.json()}catch(e){S.err=true}render()}
 const API='https://hamusta-server.onrender.com';
 const TG=window.Telegram&&Telegram.WebApp;
 const say=m=>TG&&TG.showAlert?TG.showAlert(m):alert(m);
 let OSIG='';
-async function loadOrders(){if(!TG||!TG.initData)return;try{const r=await fetch(API+'/myorders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})});if(!r.ok)return;const d=await r.json();const sig=JSON.stringify(d.orders);if(sig===OSIG)return;OSIG=sig;S.orders=d.orders;if(S.cur)S.cur=S.orders.find(x=>x.id===S.cur.id)||S.cur;if(S.view==='orders'||S.view==='track')render()}catch(e){}}
-setInterval(()=>{if(S.view==='orders'||S.view==='track')loadOrders()},8000);
+const OKEY='ho_'+(((TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user)||{}).id||'x');
+try{const c=JSON.parse(localStorage.getItem(OKEY)||'null');if(Array.isArray(c))S.orders=c}catch(e){}
+S.oState=S.orders.length?'ok':'loading';
+let OBUSY=false;
+async function loadOrders(retry){
+if(!TG||!TG.initData){S.oState='ok';return}
+if(OBUSY)return;OBUSY=true;
+if(!S.orders.length&&S.oState!=='loading'){S.oState='loading';if(S.view==='orders')render()}
+try{
+const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
+const r=await fetch(API+'/myorders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData}),signal:ctl.signal});
+clearTimeout(to);
+if(!r.ok)throw new Error('http '+r.status);
+const d=await r.json();
+if(!d||!Array.isArray(d.orders))throw new Error('bad');
+S.oState='ok';
+const sig=JSON.stringify(d.orders);
+if(sig!==OSIG){OSIG=sig;S.orders=d.orders;try{localStorage.setItem(OKEY,sig)}catch(e){}
+if(S.cur)S.cur=S.orders.find(x=>x.id===S.cur.id)||S.cur}
+if(S.view==='orders'||S.view==='track')render()
+}catch(e){
+if(!retry){OBUSY=false;return setTimeout(()=>loadOrders(true),3000)}
+if(!S.orders.length)S.oState='error';
+if(S.view==='orders')render()
+}
+OBUSY=false}
+setInterval(()=>{if(S.view==='orders'||S.view==='track')loadOrders(true)},8000);
+// ===== BONUS VA REFERAL =====
+S.bonus=null;S.bState='loading';S.useBonus=false;S.copied=false;
+let BSIG='',BBUSY=false;
+async function loadBonus(retry){
+if(!TG||!TG.initData){S.bState='nontg';if(S.view==='bonus')render();return}
+if(BBUSY)return;BBUSY=true;
+if(!S.bonus&&S.bState!=='loading'){S.bState='loading';if(S.view==='bonus')render()}
+try{
+const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
+const r=await fetch(API+'/bonus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData}),signal:ctl.signal});
+clearTimeout(to);
+if(!r.ok)throw new Error('http '+r.status);
+const d=await r.json();
+if(!d||typeof d.balance!=='number')throw new Error('bad');
+const sig=JSON.stringify(d);const changed=sig!==BSIG;BSIG=sig;
+S.bonus=d;S.bState='ok';
+if(changed&&(S.view==='bonus'||S.view==='confirm'))render()
+}catch(e){
+if(!retry){BBUSY=false;return setTimeout(()=>loadBonus(true),3000)}
+if(!S.bonus)S.bState='error';
+if(S.view==='bonus')render()
+}
+BBUSY=false}
+setInterval(()=>{if(S.view==='bonus')loadBonus(true)},15000);
+// Buyurtmada ishlatiladigan bonus (server bilan bir xil hisob: narxning cap% idan promo chegirmasini ayirib)
+function bonusUse(){if(!S.bonus||!S.item)return 0;const cap=Math.round(S.item[1]*(S.bonus.cap||10)/100);const pd=S.promoOk?S.promoOk.disc:0;return Math.max(0,Math.min(S.bonus.balance,cap-pd))}
+function bonusBlock(){const u=bonusUse();if(!u)return '';return `<div class="bon"><div><b>🎁 ${t('useBonus')}</b><div class="muted">${t('bonusBal')}: ${fmt(S.bonus.balance)}</div></div><button class="chip ${S.useBonus?'on':''}" onclick="S.useBonus=!S.useBonus;render()">−${fmt(u)}</button></div>`}
+function shareRef(){const l=S.bonus&&S.bonus.link;if(!l)return;const url='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(t('refShareText'));if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,'_blank')}
+function copyRef(){const l=S.bonus&&S.bonus.link;if(!l)return;
+const done=()=>{S.copied=true;render();setTimeout(()=>{S.copied=false;if(S.view==='bonus')render()},1800)};
+const fb=()=>{const a=document.createElement('textarea');a.value=l;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);done()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(l).then(done).catch(fb);else fb()}
+function bonusView(){
+const b=S.bonus;
+if(S.bState==='nontg')return `<div class="empty"><span>🎁</span><p class="muted">${t('bonusTg')}</p></div>`;
+if(!b)return S.bState==='error'?`<div class="empty"><span>📡</span><p class="muted">${t('bonusFail')}</p></div><button class="btn" onclick="loadBonus()">${t('retry')}</button>`:`<div class="empty"><span>⏳</span><p class="muted">${t('bonusLoading')}</p></div>`;
+const hn={welcome:t('hWelcome'),ref:t('hRef'),use:t('hUse'),refund:t('hRefund')};
+const fr=b.friends.length?b.friends.map(f=>`<div class="li"><span>👤 ${esc(f.name||'—')}</span><span class="muted">${f.done?t('friendDone'):t('friendWait')}</span></div>`).join(''):`<p class="muted">${t('friendsNone')}</p>`;
+const hi=b.history.length?b.history.map(x=>`<div class="li"><span>${hn[String(x.why).split(':')[0]]||'🎁'}</span><span class="${x.n>0?'plus':'minus'}">${x.n>0?'+':'−'}${fmt(Math.abs(x.n))}</span></div>`).join(''):'';
+return `<div class="bal"><small>${t('bonusBal')}</small><b>${fmt(b.balance)}</b><small>${t('bonusEarned')}: ${fmt(b.total)}</small><small style="margin-top:8px">${t('bonusRule').replace('%P%',b.cap)}</small></div>
+<div class="card2"><b>👥 ${t('refTitle')}</b><p class="muted">${t('refText').replace('%B%',fmt(b.reward))}</p><div class="lbox">${esc(b.link)}</div><div class="two"><button class="btn" onclick="shareRef()">📤 ${t('refShare')}</button><button class="btn alt" onclick="copyRef()">${S.copied?t('refCopied'):'📋 '+t('refCopy')}</button></div><p class="muted">${t('limitNote').replace('%M%',b.max)}</p></div>
+<h2>${t('howTitle')}</h2><ol class="how"><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol>
+<h2>${t('friendsTitle')}</h2>${fr}
+${hi?`<h2 style="margin-top:18px">${t('histTitle')}</h2>${hi}`:''}`}
+
 
 // ===== JOYLASHUV (LOKATSIYA) FUNKSIYALARI =====
 function setLocMode(m){
@@ -381,12 +494,12 @@ if(S.locMode==='gps' && S.loc){
 }
 
 try{
-const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,order:{cat:S.cat.n.uz,item:S.item[0].uz,price:S.item[1],usta:S.usta.n,ustaIdx:S.usta.i,time:S.time,addr:finalAddr,note:S.note,promo:S.promoOk?S.promoOk.code:'',loc:S.loc}})});
+const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,order:{cat:S.cat.n.uz,item:S.item[0].uz,price:S.item[1],usta:S.usta.n,ustaIdx:S.usta.i,time:S.time,addr:finalAddr,note:S.note,promo:S.promoOk?S.promoOk.code:'',useBonus:!!(S.useBonus&&bonusUse()>0),loc:S.loc}})});
 const d=await r.json().catch(()=>({}));
 if(!r.ok){
 if(S.promoOk&&/promo/i.test(d.error||'')){S.sending=false;S.promoOk=null;S.promoErr=perrT(d.error);render();say(perrT(d.error));return}
 throw new Error('server')}
-S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.promoOk=null;S.promoCode='';S.promoErr='';S.loc=null;S.locAddr='';S.tab='orders';S.sending=false;go('track');
+if(S.bonus&&d.order.bon)S.bonus.balance=Math.max(0,S.bonus.balance-d.order.bon);S.useBonus=false;setTimeout(()=>loadBonus(true),1500);S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.promoOk=null;S.promoCode='';S.promoErr='';S.loc=null;S.locAddr='';S.tab='orders';S.sending=false;go('track');
 }catch(e){S.sending=false;render();say(t('orderFail'))}
 }
 function next(){if(S.cur.step<3)S.cur.step++;render()}
@@ -396,7 +509,7 @@ function openOrder(i){S.cur=S.orders[i];go('track')}
 function back(){const m={svc:'home',form:'svc',ustalar:'form',confirm:'ustalar',track:'orders'};go(m[S.view]||'home')}
 function langBar(){return `<div class="lang">${LANGS.map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')" aria-label="${LABEL[l]}">${LABEL[l]}</button>`).join('')}</div>`}
 function header(ttl,sub,showBack){return `<header>${showBack?`<button class="back" onclick="back()" aria-label="${t('back')}">←</button>`:LOGO}<div><b>${ttl}</b><small>${sub}</small></div>${langBar()}</header>`}
-function nav(){return `<nav><button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span>🏠</span>${t('navServices')}</button><button class="${S.tab==='orders'?'on':''}" onclick="tab('orders')"><span>📋</span>${t('myOrders')}${S.orders.length?' ('+S.orders.length+')':''}</button></nav>`}
+function nav(){return `<nav><button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span>🏠</span>${t('navServices')}</button><button class="${S.tab==='orders'?'on':''}" onclick="tab('orders')"><span>📋</span>${t('myOrders')}${S.orders.length?' ('+S.orders.length+')':''}</button><button class="${S.tab==='bonus'?'on':''}" onclick="tab('bonus')"><span>🎁</span>${t('navBonus')}</button></nav>`}
 
 // Yangilangan Manzil va Lokatsiya bloki
 function addressSection(){
@@ -444,14 +557,16 @@ if(v==='home'){h=header('Hamusta',t('brandSub'))+`<main><div class="hero"><b>${t
 if(v==='svc'){h=header(tr(S.cat.n),t('exactPrices'),1)+`<main><h1>${t('chooseService')}</h1>${S.cat.items.map((it,i)=>`<button class="row" onclick="pickItem(${i})"><div><b>${tr(it[0])}</b><div class="muted">${t('warranty')}</div></div><div class="price">${fmt(it[1])}</div></button>`).join('')}</main>`}
 if(v==='form'){h=header(t('orderTitle'),t('orderSub'),1)+`<main><div class="sum"><p><b>${esc(tr(S.item[0]))}</b><span class="price">${fmt(S.item[1])}</span></p><p class="muted">${tr(S.cat.n)}</p></div>${addressSection()}<label for="n">${t('problem')}</label><textarea id="n" placeholder="${esc(t('problemPh'))}" oninput="S.note=this.value">${esc(S.note)}</textarea><label>${t('when')}</label><div class="chips">${TIMES.map(x=>`<button class="chip ${S.time===x.uz?'on':''}" onclick="setTime('${x.uz}')">${tr(x)}</button>`).join('')}</div><button class="btn" onclick="toPros()">${t('seePros')}</button></main>`}
 if(v==='ustalar'){const k=KASB[S.cat.id];const L=UST?UST.map((u,i)=>[u,i]).filter(x=>x[0].kasb===k):[];h=header(t('prosTitle'),t('trust1'),1)+`<main>${S.err?`<div class="empty"><span>📡</span><p class="muted">${t('loadFail')}</p></div><button class="btn" onclick="loadUstalar()">${t('retry')}</button>`:!UST?`<div class="empty"><span>⏳</span><p class="muted">${t('loading')}</p></div>`:L.length?L.map(([u,i])=>`<button class="row" onclick="pickUsta(${i})"><div class="usta"><div class="ava">${esc(u.ism[0])}</div><div><b>${esc(u.ism)}</b> <span class="badge">${t('verified')}</span><div class="muted">${esc(kasbT(u.kasb))}</div></div></div></button>`).join(''):`<div class="empty"><span>🔍</span><p class="muted">${t('noPros')}</p></div>`}</main>`}
-if(v==='confirm'){const fin=S.promoOk?S.promoOk.final:S.item[1];h=header(t('confirmTitle'),t('confirmSub'),1)+`<main><div class="sum"><p><span>${t('service')}</span><b>${esc(tr(S.item[0]))}</b></p><p><span>${t('pro')}</span><b>${esc(S.usta.n)}</b></p><p><span>${t('time')}</span><b>${timeT(S.time)}</b></p><p><span>${t('address')}</span><b>${esc(addrShow())}</b></p>${S.promoOk?`<p><span>${t('price')}</span><b>${fmt(S.item[1])}</b></p><p><span>${t('discount')}</span><b style="color:var(--ok)">−${fmt(S.promoOk.disc)}</b></p>`:''}<p><span>${t('total')}</span><b class="price">${fmt(fin)}</b></p></div>${promoBlock()}<p class="muted">${t('payNote')}</p><button class="btn" onclick="order()" ${S.sending?'disabled':''}>${S.sending?t('sending'):t('placeOrder')}</button></main>`}
-if(v==='orders'){h=header(t('myOrders'),t('myOrdersSub'))+`<main>${S.orders.length?S.orders.map((o,i)=>`<button class="row" onclick="openOrder(${i})"><div><b>${esc(itemT(o.item))}</b><div class="muted">${esc(o.usta)} · ${o.rej?t('rejected'):steps()[o.step]}</div></div><div class="price">${fmt(o.price)}</div></button>`).join(''):`<div class="empty"><span>📋</span><p class="muted">${t('noOrders')}</p></div><button class="btn" onclick="tab('home')">${t('pickService')}</button>`}</main>`}
-if(v==='track'){const o=S.cur;h=header(t('orderNo')+o.id,esc(itemT(o.item)),1)+`<main><div class="sum"><div class="usta"><div class="ava">${esc(o.usta[0])}</div><div><b>${esc(o.usta)}</b><div class="muted">${esc(kasbT(o.kasb))} · ${esc(addrT(o.addr))}</div></div></div></div>${o.rej?`<div class="sum" style="margin-top:14px"><b>❌ ${t('proBusy')}</b><p class="muted">${t('proBusyText')}</p></div>`:`<ul class="steps">${steps().map((s,i)=>`<li class="${i<o.step||(i===3&&o.step===3)?'done':i===o.step?'now':''}"><i>${i<=o.step&&(i<o.step||o.step===3)?'✓':i+1}</i>${s}</li>`).join('')}</ul>`}<div class="sum"><p><span>${t('price')}</span><b class="price">${fmt(o.price)}</b></p>${o.disc?`<p><span>🎁 ${esc(o.promo||'')}</span><b style="color:var(--ok)">−${fmt(o.disc)}</b></p>`:''}${o.step===3?`<p><span>${t('payment')}</span><b>${o.pay?'✅ '+esc(payT(o.pay)):t('payChoose')}</b></p>${o.rate?`<p><span>${t('rating')}</span><b>${'⭐'.repeat(o.rate)}</b></p>`:''}`:''}</div><p class="muted">${t('notifyNote')}</p></main>`}
+if(v==='confirm'){const bu=S.useBonus?bonusUse():0;const fin=(S.promoOk?S.promoOk.final:S.item[1])-bu;h=header(t('confirmTitle'),t('confirmSub'),1)+`<main><div class="sum"><p><span>${t('service')}</span><b>${esc(tr(S.item[0]))}</b></p><p><span>${t('pro')}</span><b>${esc(S.usta.n)}</b></p><p><span>${t('time')}</span><b>${timeT(S.time)}</b></p><p><span>${t('address')}</span><b>${esc(addrShow())}</b></p>${(S.promoOk||bu)?`<p><span>${t('price')}</span><b>${fmt(S.item[1])}</b></p>`:''}${S.promoOk?`<p><span>${t('discount')}</span><b style="color:var(--ok)">−${fmt(S.promoOk.disc)}</b></p>`:''}${bu?`<p><span>🎁 ${t('bonusWord')}</span><b style="color:var(--ok)">−${fmt(bu)}</b></p>`:''}<p><span>${t('total')}</span><b class="price">${fmt(fin)}</b></p></div>${promoBlock()}${bonusBlock()}<p class="muted">${t('payNote')}</p><button class="btn" onclick="order()" ${S.sending?'disabled':''}>${S.sending?t('sending'):t('placeOrder')}</button></main>`}
+if(v==='orders'){const empty=S.oState==='loading'?`<div class="empty"><span>⏳</span><p class="muted">${t('ordersLoading')}</p></div>`:S.oState==='error'?`<div class="empty"><span>📡</span><p class="muted">${t('ordersFail')}</p></div><button class="btn" onclick="loadOrders()">${t('retry')}</button>`:`<div class="empty"><span>📋</span><p class="muted">${t('noOrders')}</p></div><button class="btn" onclick="tab('home')">${t('pickService')}</button>`;h=header(t('myOrders'),t('myOrdersSub'))+`<main>${S.orders.length?S.orders.map((o,i)=>`<button class="row" onclick="openOrder(${i})"><div><b>${esc(itemT(o.item))}</b><div class="muted">${esc(o.usta)} · ${o.rej?t('rejected'):steps()[o.step]}</div></div><div class="price">${fmt(o.price)}</div></button>`).join(''):empty}</main>`}
+if(v==='track'){const o=S.cur;h=header(t('orderNo')+o.id,esc(itemT(o.item)),1)+`<main><div class="sum"><div class="usta"><div class="ava">${esc(o.usta[0])}</div><div><b>${esc(o.usta)}</b><div class="muted">${esc(kasbT(o.kasb))} · ${esc(addrT(o.addr))}</div></div></div></div>${o.rej?`<div class="sum" style="margin-top:14px"><b>❌ ${t('proBusy')}</b><p class="muted">${t('proBusyText')}</p></div>`:`<ul class="steps">${steps().map((s,i)=>`<li class="${i<o.step||(i===3&&o.step===3)?'done':i===o.step?'now':''}"><i>${i<=o.step&&(i<o.step||o.step===3)?'✓':i+1}</i>${s}</li>`).join('')}</ul>`}<div class="sum"><p><span>${t('price')}</span><b class="price">${fmt(o.price)}</b></p>${o.disc-(o.bon||0)>0?`<p><span>🎁 ${esc(o.promo||'')}</span><b style="color:var(--ok)">−${fmt(o.disc-(o.bon||0))}</b></p>`:''}${o.bon&&!o.rej?`<p><span>🎁 ${t('bonusWord')}</span><b style="color:var(--ok)">−${fmt(o.bon)}</b></p>`:''}${o.step===3?`<p><span>${t('payment')}</span><b>${o.pay?'✅ '+esc(payT(o.pay)):t('payChoose')}</b></p>${o.rate?`<p><span>${t('rating')}</span><b>${'⭐'.repeat(o.rate)}</b></p>`:''}`:''}</div><p class="muted">${t('notifyNote')}</p></main>`}
+if(v==='bonus'){h=header(t('bonusTitle'),t('bonusSub'))+`<main>${bonusView()}</main>`}
 $.innerHTML=h+nav()}
 document.documentElement.lang=LANG;document.title=t('title');
 if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#FFC91F')}catch(e){}}
 render();
 loadOrders();
+loadBonus();
 </script>
 </body>
 </html>
