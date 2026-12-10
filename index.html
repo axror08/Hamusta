@@ -720,8 +720,12 @@ if(v==='home'){h=header('Hamusta',t('brandSub'))+`<main><div class="hero"><b>${t
 if(v==='svc'){h=header(tr(S.cat.n),t('exactPrices'),1)+`<main><h1>${t('chooseService')}</h1>${S.cat.items.map((it,i)=>`<button class="row" onclick="pickItem(${i})"><div><b>${tr(it[0])}</b><div class="muted">${t('warranty')}</div></div><div class="price">${fmt(it[1])}</div></button>`).join('')}</main>`}
 if(v==='form'){h=header(t('orderTitle'),t('orderSub'),1)+`<main><div class="sum"><p><b>${esc(tr(S.item[0]))}</b><span class="price">${fmt(S.item[1])}</span></p><p class="muted">${tr(S.cat.n)}</p></div>${addressSection()}<label for="n">${t('problem')}</label><textarea id="n" placeholder="${esc(t('problemPh'))}" oninput="S.note=this.value">${esc(S.note)}</textarea><label>${t('when')}</label><div class="chips">${TIMES.map(x=>`<button class="chip ${S.time===x.uz?'on':''}" onclick="setTime('${x.uz}')">${tr(x)}</button>`).join('')}</div><button class="btn" onclick="toPros()">${t('seePros')}</button></main>`}
 if(v==='ustalar'){
-  const k=KASB[S.cat.id];
-  const L=UST?UST.map((u,i)=>[u,i]).filter(x=>x[0].kasb===k):[];
+const k=KASB[S.cat.id];
+  const hasKasb=(u,target)=>{
+    if(Array.isArray(u.kasblar)) return u.kasblar.includes(target);
+    return u.kasb===target;
+  };
+  const L=UST?UST.map((u,i)=>[u,i]).filter(([u])=>hasKasb(u,k)):[];
   const filterBar=`<div class="filter-bar">
     <button type="button" class="chip ${S.sortBy==='nearest'?'on':''}" onclick="loadUstalar('nearest')">${t('sortNearest')}</button>
     <button type="button" class="chip ${S.sortBy==='rating'?'on':''}" onclick="loadUstalar('rating')">${t('sortRating')}</button>
@@ -736,7 +740,7 @@ if(v==='ustalar'){
           <b>${esc(u.ism)}</b>
           ${isBusy?`<span class="badge-busy">${t('inService')}</span>`:`<span class="badge">${t('verified')}</span>`}
           <span class="badge-rate">⭐ ${u.rating||5} (${u.reviewCount||0})</span>
-          <div class="muted">${esc(kasbT(u.kasb))}${esc(distTxt)}</div>
+          <div class="muted">${esc(kasbT(k))}${esc(distTxt)}</div>
         </div>
       </div>
     </button>`;
