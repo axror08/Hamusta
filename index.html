@@ -183,4 +183,576 @@ const TXT=[
 ['bonusSub','Do‘st taklif qiling va bonus yig‘ing','Приглашайте друзей и копите бонусы','Invite friends and earn bonuses'],
 ['bonusBal','Bonus hisobingiz','Ваш бонусный счёт','Your bonus balance'],
 ['bonusEarned','Jami topilgan','Всего заработано','Total earned'],
-['bonusRule','Har bir buyurtmada narxning %P%% igacha bonus bilan qoplash mumkin.
+['bonusRule','Har bir buyurtmada narxning %P%% igacha bonus bilan qoplash mumkin.','В каждом заказе бонусами можно покрыть до %P%% стоимости.','Bonuses can cover up to %P%% of each order.'],
+['refTitle','Do‘stingizni taklif qiling','Пригласите друга','Invite a friend'],
+['refText','Do‘stingiz sizning havolangiz orqali kirib, birinchi buyurtmasini tugatsa, ikkalangiz ham %B% bonus olasiz.','Когда друг зайдёт по вашей ссылке и завершит первый заказ, вы оба получите по %B% бонусов.','When your friend joins with your link and completes a first order, you both get %B% in bonuses.'],
+['refShare','Ulashish','Поделиться','Share'],
+['refCopy','Nusxalash','Копировать','Copy'],
+['refCopied','Nusxalandi ✓','Скопировано ✓','Copied ✓'],
+['refShareText','Hamusta orqali uyingizga ustani tez chaqiring! Mening havolam orqali kiring va bonus oling:','Вызывайте мастера домой через Hamusta! Заходите по моей ссылке и получите бонус:','Call a home pro fast with Hamusta! Join with my link and get a bonus:'],
+['limitNote','Taklif bonusi eng ko‘pi bilan %M% ta do‘st uchun beriladi.','Бонус за приглашение начисляется максимум за %M% друзей.','The invite bonus is paid for up to %M% friends.'],
+['howTitle','Qanday ishlaydi?','Как это работает?','How it works'],
+['how1','Havolani do‘stingizga yuboring','Отправьте ссылку другу','Send the link to a friend'],
+['how2','Do‘stingiz botga kirib, birinchi buyurtmasini beradi','Друг заходит в бот и делает первый заказ','Your friend opens the bot and places a first order'],
+['how3','Buyurtma tugagach, ikkalangizga bonus tushadi','Когда заказ выполнен, бонус получаете вы оба','When the job is done, you both get the bonus'],
+['friendsTitle','Takliflarim','Мои приглашения','My invites'],
+['friendsNone','Hali hech kim taklif qilinmagan.','Пока никого не приглашали.','No invites yet.'],
+['friendDone','✅ Buyurtma tugadi','✅ Заказ выполнен','✅ Job done'],
+['friendWait','⏳ Kutilmoqda','⏳ Ожидается','⏳ Pending'],
+['histTitle','Bonus tarixi','История бонусов','Bonus history'],
+['hWelcome','🎁 Birinchi buyurtma bonusi','🎁 Бонус за первый заказ','🎁 First order bonus'],
+['hRef','👥 Do‘st taklifi uchun','👥 За приглашение друга','👥 Friend invite'],
+['hUse','🛍 Buyurtmada ishlatildi','🛍 Потрачено на заказ','🛍 Used on an order'],
+['hRefund','↩️ Bonus qaytarildi','↩️ Бонус возвращён','↩️ Bonus refunded'],
+['useBonus','Bonusdan foydalanish','Использовать бонус','Use bonus'],
+['bonusWord','Bonus','Бонус','Bonus'],
+['bonusFail','Bonuslarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.','Не удалось загрузить бонусы. Проверьте интернет и повторите.','Could not load bonuses. Check your connection and try again.'],
+['bonusLoading','Bonuslar yuklanmoqda…','Загружаем бонусы…','Loading bonuses…'],
+['bonusTg','Bonuslar uchun ilovani Telegram ichida oching.','Откройте приложение в Telegram, чтобы увидеть бонусы.','Open the app in Telegram to see your bonuses.'],
+['ordersLoading','Buyurtmalar yuklanmoqda…','Загружаем заказы…','Loading your orders…'],
+['ordersFail','Buyurtmalarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.','Не удалось загрузить заказы. Проверьте интернет и повторите.','Could not load your orders. Check your connection and try again.'],
+['noOrders','Hali buyurtma yo‘q. Xizmatlar bo‘limidan birinchi buyurtmani bering.','Заказов пока нет. Сделайте первый заказ в разделе «Услуги».','No orders yet. Place your first order from Services.'],
+['pickService','Xizmat tanlash','Выбрать услугу','Choose a service'],
+['navServices','Xizmatlar','Услуги','Services'],
+['orderNo','Buyurtma №','Заказ №','Order #'],
+['proBusy','Usta hozir band','Мастер сейчас занят','The pro is busy'],
+['proBusyText','Boshqa usta tanlab, qayta buyurtma bering.','Выберите другого мастера и закажите снова.','Choose another pro and order again.'],
+['payment','To‘lov','Оплата','Payment'],
+['payChoose','Telegram chatida usulni tanlang','Выберите способ в чате Telegram','Choose a method in the Telegram chat'],
+['rating','Baho','Оценка','Rating'],
+['reviewTitle','50 so‘zlik sharh qoldiring','Оставьте отзыв (до 50 слов)','Leave a review (up to 50 words)'],
+['reviewPh','Usta ishi haqida qisqa fikringizni yozing (maksimum 50 so‘z)...','Коротко напишите о работе мастера (максимум 50 слов)...','Write a short note about the pro (max 50 words)...'],
+['reviewSend','Sharhni yuborish','Отправить отзыв','Submit review'],
+['reviewDone','✅ Sharhingiz saqlandi. Rahmat!','✅ Отзыв сохранён. Спасибо!','✅ Review saved. Thank you!'],
+['reviewLimit','Maksimum 50 so‘z yozish mumkin!','Максимум 50 слов!','Maximum 50 words allowed!'],
+['notifyNote','Holat o‘zgarganda sizga bot orqali ham xabar yuboramiz.','Об изменении статуса сообщим и в боте.','We will also notify you in the bot when the status changes.'],
+['locBtn','📍 Turgan joyimni aniqlash','📍 Определить мою геолокацию','📍 Detect my location'],
+['locFind','Joylashuv aniqlanmoqda…','Определяем местоположение…','Detecting location…'],
+['locOk','Joylashuv aniqlandi','Местоположение определено','Location detected'],
+['locSent','Joylashuv yuborildi','Геолокация отправлена','Location sent'],
+['locErr','Joylashuvni aniqlab bo‘lmadi. GPS yoqilganini tekshiring yoki manzilni qo‘lda yozing.','Не удалось определить. Проверьте GPS или введите адрес вручную.','Could not get location. Check GPS or enter address manually.'],
+['locNote','Aniq GPS koordinatalar ustaga xaritada ko‘rinadi.','Точные GPS-координаты будут видны мастеру на карте.','Exact GPS coordinates will be shown to the pro on the map.'],
+['needAddr','Iltimos, manzilni yozing yoki "Turgan joyim" orqali lokatsiya yuboring.','Пожалуйста, напишите адрес или отправьте геолокацию.','Please enter an address or share your location.'],
+['back','Orqaga','Назад','Back'],
+['s0','Buyurtma yuborildi','Заказ отправлен','Order sent'],
+['s1','Usta qabul qildi','Мастер принял заказ','Pro accepted'],
+['s2','Usta yo‘lda','Мастер в пути','Pro is on the way'],
+['s3','Ish tugadi','Работа завершена','Job done']
+];
+const I={uz:{},ru:{},en:{}};
+TXT.forEach(r=>{I.uz[r[0]]=r[1];I.ru[r[0]]=r[2];I.en[r[0]]=r[3]});
+const LANGS=['uz','ru','en'];
+const LABEL={uz:'UZ',ru:'RU',en:'EN'};
+function initLang(){
+let l='';try{l=localStorage.getItem('hl')||''}catch(e){}
+if(LANGS.indexOf(l)<0){
+const c=((window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user)||{}).language_code||'';
+l=c.slice(0,2)==='ru'?'ru':c.slice(0,2)==='en'?'en':'uz'}
+return l}
+let LANG=initLang();
+const t=k=>{const d=I[LANG]&&I[LANG][k];return d!=null?d:I.uz[k]};
+const tr=o=>o[LANG]||o.uz;
+function setLang(l){LANG=l;try{localStorage.setItem('hl',l)}catch(e){}document.documentElement.lang=l;document.title=t('title');render()}
+const LOGO='<svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#062860"/><path d="M21 38 50 18l29 20v10L50 29 21 48z" fill="#FFC91F"/><path d="M33 40l9-5v14h16V35l9 5v34h-9V60H42v16h-9z" fill="#FFC91F"/></svg>';
+
+const CATS=[
+{id:'san',n:{uz:'Santexnik',ru:'Сантехник',en:'Plumber'},i:'🚰',t:'#CFE8FF',items:[
+[{uz:'Kran almashtirish',ru:'Замена крана',en:'Faucet replacement'},80000],
+[{uz:'Quvur tirqishini ta’mirlash',ru:'Ремонт протечки трубы',en:'Pipe leak repair'},120000],
+[{uz:'Bo‘g‘ilgan quvurni ochish',ru:'Прочистка засора',en:'Unclogging a drain'},100000],
+[{uz:'Unitaz o‘rnatish',ru:'Установка унитаза',en:'Toilet installation'},200000]]},
+{id:'el',n:{uz:'Elektrik',ru:'Электрик',en:'Electrician'},i:'💡',t:'#FFE9A0',items:[
+[{uz:'Rozetka o‘rnatish',ru:'Установка розетки',en:'Socket installation'},50000],
+[{uz:'Lyustra osish',ru:'Монтаж люстры',en:'Chandelier mounting'},90000],
+[{uz:'Avtomat almashtirish',ru:'Замена автомата',en:'Circuit breaker replacement'},70000],
+[{uz:'Simni tekshirish',ru:'Проверка проводки',en:'Wiring inspection'},120000]]},
+{id:'mz',n:{uz:'Muzlatgich',ru:'Холодильник',en:'Refrigerator'},i:'🧊',t:'#C9F3E0',items:[
+[{uz:'Diagnostika',ru:'Диагностика',en:'Diagnostics'},60000],
+[{uz:'Freon quyish',ru:'Заправка фреоном',en:'Refrigerant refill'},250000],
+[{uz:'Kompressor almashtirish',ru:'Замена компрессора',en:'Compressor replacement'},600000]]},
+{id:'kym',n:{uz:'Kir yuvish mashinasi',ru:'Стиральная машина',en:'Washing machine'},i:'🧺',t:'#E4D8FF',items:[
+[{uz:'Diagnostika',ru:'Диагностика',en:'Diagnostics'},60000],
+[{uz:'Nasosni almashtirish',ru:'Замена насоса',en:'Pump replacement'},180000],
+[{uz:'Taglikni almashtirish',ru:'Замена основания',en:'Base replacement'},160000]]},
+{id:'kon',n:{uz:'Konditsioner',ru:'Кондиционер',en:'Air conditioner'},i:'❄️',t:'#FFD3D3',items:[
+[{uz:'Tozalash',ru:'Чистка',en:'Cleaning'},150000],
+[{uz:'O‘rnatish',ru:'Установка',en:'Installation'},350000],
+[{uz:'Gaz to‘ldirish',ru:'Заправка газом',en:'Gas refill'},250000]]},
+{id:'usta',n:{uz:'Boshqa usta',ru:'Другой мастер',en:'Other handyman'},i:'🛠️',t:'#FFD9B8',items:[
+[{uz:'Mebel yig‘ish',ru:'Сборка мебели',en:'Furniture assembly'},120000],
+[{uz:'Eshik va qulf ta’miri',ru:'Ремонт двери и замка',en:'Door and lock repair'},100000],
+[{uz:'Deraza zichlash',ru:'Утепление окна',en:'Window sealing'},90000]]}];
+const KASB={san:'santexnik',el:'elektrik',mz:'muzlatgich',kym:'kir yuvish mashinasi',kon:'konditsioner',usta:'boshqa'};
+const TIMES=[{uz:'Hozir',ru:'Сейчас',en:'Now'},{uz:'Bugun kechqurun',ru:'Сегодня вечером',en:'This evening'},{uz:'Ertaga',ru:'Завтра',en:'Tomorrow'}];
+const PAYS={naqd:{uz:'naqd',ru:'наличные',en:'cash'},karta:{uz:'karta',ru:'карта',en:'card'}};
+const ITEMS={};CATS.forEach(c=>c.items.forEach(it=>{ITEMS[it[0].uz]=it[0]}));
+const itemT=x=>ITEMS[x]?tr(ITEMS[x]):x;
+const kasbT=k=>{const c=CATS.find(c=>KASB[c.id]===k);return c?tr(c.n):k};
+const timeT=v=>{const x=TIMES.find(q=>q.uz===v);return x?tr(x):v};
+const payT=p=>PAYS[p]?tr(PAYS[p]):p;
+const addrT=a=>a==='Manzil kiritilmagan'?t('notEntered'):a==='Joylashuv yuborildi'?t('locSent'):a;
+
+const addrShow=()=>{
+  const a=(S.addr||'').trim();
+  const g=(S.locAddr||'').trim();
+  if(S.locMode==='gps'){
+    if(g && a) return `${g} (${a}) 📍`;
+    if(g) return `${g} 📍`;
+    if(S.loc) return `📍 ${t('locSent')} (${a||S.loc.lat+','+S.loc.lon})`;
+    return t('notEntered');
+  }
+  return a ? (S.loc ? a+' · 📍' : a) : (S.loc ? '📍 '+t('locSent') : t('notEntered'));
+};
+
+const perrT=m=>/topilmadi/i.test(m||'')?t('promoNotFound'):/ishlatilgan/i.test(m||'')?t('promoUsed'):(m||t('promoBad'));
+const nSvc=n=>LANG==='ru'?n+' '+((n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'услуги':'услуг'):LANG==='en'?n+' services':n+' xizmat';
+const steps=()=>[t('s0'),t('s1'),t('s2'),t('s3')];
+let UST=null;
+
+const S={
+  tab:'home',view:'home',cat:null,item:null,time:'Hozir',note:'',addr:'',usta:null,
+  orders:[],cur:null,promoCode:'',promoOk:null,promoErr:'',promoBusy:false,
+  locMode:'manual',loc:null,locAddr:'',locBusy:false,locErr:'',
+  sortBy:'rating', // 'rating' yoki 'nearest'
+  revRating:5,revText:'',revSending:false,
+  adminData:null,adminErr:'',adminLoading:false
+};
+const $=document.getElementById('app');
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+t('cur');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function go(v,extra){Object.assign(S,extra||{});S.view=v;render();window.scrollTo(0,0)}
+function tab(x){
+  S.tab=x;
+  S.view=x==='home'?'home':x==='bonus'?'bonus':x==='admin'?'admin':'orders';
+  if(x==='orders')loadOrders();
+  if(x==='bonus')loadBonus();
+  if(x==='admin')loadAdmin();
+  render();window.scrollTo(0,0)
+}
+function pickCat(id){S.cat=CATS.find(c=>c.id===id);go('svc')}
+function pickItem(i){S.item=S.cat.items[i];S.promoOk=null;S.promoErr='';go('form')}
+function setTime(v){S.time=v;render()}
+function pickUsta(i){
+  const u=UST[i];
+  if(!u||u.busy){say(t('proBusy')+'. '+t('proBusyText'));return}
+  S.usta={n:u.ism,k:u.kasb,i:u.i,id:u.id};
+  S.useBonus=false;
+  go('confirm');
+  loadBonus(true)
+}
+
+async function loadUstalar(sortMode){
+  if(sortMode)S.sortBy=sortMode;
+  UST=null;S.err=false;go('ustalar');
+  let q=`?sort=${encodeURIComponent(S.sortBy)}`;
+  if(S.loc){
+    q+=`&lat=${encodeURIComponent(S.loc.lat)}&lng=${encodeURIComponent(S.loc.lon)}`;
+  } else if(S.sortBy==='nearest' && navigator.geolocation){
+    await new Promise(resolve=>{
+      navigator.geolocation.getCurrentPosition(
+        p=>{
+          const lat=Math.round(p.coords.latitude*1e5)/1e5;
+          const lon=Math.round(p.coords.longitude*1e5)/1e5;
+          S.loc={lat,lon};
+          q=`?sort=nearest&lat=${lat}&lng=${lon}`;
+          resolve();
+        },
+        ()=>resolve(),
+        {enableHighAccuracy:true,timeout:7000}
+      );
+    });
+  }
+  try{
+    const r=await fetch(API+'/ustalar'+q);
+    if(!r.ok)throw 0;
+    UST=await r.json();
+  }catch(e){S.err=true}
+  render();
+}
+
+const API='https://hamusta-server.onrender.com';
+const TG=window.Telegram&&Telegram.WebApp;
+const say=m=>TG&&TG.showAlert?TG.showAlert(m):alert(m);
+let OSIG='';
+const OKEY='ho_'+(((TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user)||{}).id||'x');
+try{const c=JSON.parse(localStorage.getItem(OKEY)||'null');if(Array.isArray(c))S.orders=c}catch(e){}
+S.oState=S.orders.length?'ok':'loading';
+let OBUSY=false;
+async function loadOrders(retry){
+if(!TG||!TG.initData){S.oState='ok';return}
+if(OBUSY)return;OBUSY=true;
+if(!S.orders.length&&S.oState!=='loading'){S.oState='loading';if(S.view==='orders')render()}
+try{
+const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
+const r=await fetch(API+'/myorders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData}),signal:ctl.signal});
+clearTimeout(to);
+if(!r.ok)throw new Error('http '+r.status);
+const d=await r.json();
+if(!d||!Array.isArray(d.orders))throw new Error('bad');
+S.oState='ok';
+const sig=JSON.stringify(d.orders);
+if(sig!==OSIG){OSIG=sig;S.orders=d.orders;try{localStorage.setItem(OKEY,sig)}catch(e){}
+if(S.cur)S.cur=S.orders.find(x=>x.id===S.cur.id)||S.cur}
+if(S.view==='orders'||S.view==='track')render()
+}catch(e){
+if(!retry){OBUSY=false;return setTimeout(()=>loadOrders(true),3000)}
+if(!S.orders.length)S.oState='error';
+if(S.view==='orders')render()
+}
+OBUSY=false}
+setInterval(()=>{if(S.view==='orders'||S.view==='track')loadOrders(true)},8000);
+
+// ===== 50 SO'ZLIK SHARH FUNKSIYASI =====
+function wordCount(str){
+  return String(str||'').trim().split(/\s+/).filter(Boolean).length;
+}
+function onRevInput(val){
+  const words=String(val||'').trim().split(/\s+/).filter(Boolean);
+  if(words.length>50){
+    S.revText=words.slice(0,50).join(' ');
+    say(t('reviewLimit'));
+  } else {
+    S.revText=val;
+  }
+  render();
+}
+async function submitReview(orderId){
+  if(S.revSending)return;
+  if(!TG||!TG.initData){say(t('tgOrder'));return}
+  const wc=wordCount(S.revText);
+  if(wc>50){say(t('reviewLimit'));return}
+  S.revSending=true;render();
+  try{
+    const r=await fetch(API+'/api/review',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({initData:TG.initData,orderId,rating:S.revRating,comment:S.revText.trim()})
+    });
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok)throw new Error(d.error||'error');
+    if(S.cur&&S.cur.id===orderId){S.cur.reviewed=true;S.cur.rate=S.revRating;S.cur.comment=S.revText.trim()}
+    S.orders=S.orders.map(x=>x.id===orderId?{...x,reviewed:true,rate:S.revRating,comment:S.revText.trim()}:x);
+    S.revText='';S.revSending=false;render();
+    say(t('reviewDone'));
+  }catch(e){
+    S.revSending=false;render();
+    say(e.message||'Xatolik yuz berdi');
+  }
+}
+
+// ===== ADMIN PANEL FUNKSIYALARI =====
+async function loadAdmin(action, ustaId){
+  if(!TG||!TG.initData){S.adminErr='Telegram ichida oching';render();return}
+  S.adminLoading=true;S.adminErr='';render();
+  try{
+    const r=await fetch(API+'/api/admin',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({initData:TG.initData,action,ustaId})
+    });
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok){S.adminErr=d.error||'Ruxsat yo‘q';S.adminData=null;}
+    else{S.adminData=d;S.adminErr='';}
+  }catch(e){S.adminErr='Server bilan aloqa yo‘q';}
+  S.adminLoading=false;render();
+}
+
+function adminView(){
+  if(S.adminLoading&&!S.adminData)return `<div class="empty"><span>⏳</span><p class="muted">Admin panel yuklanmoqda…</p></div>`;
+  if(S.adminErr)return `<div class="empty"><span>🔒</span><p class="perr">${esc(S.adminErr)}</p></div>`;
+  const d=S.adminData;
+  if(!d)return '';
+  const uRows=(d.ustalar||[]).map(u=>`<div class="li">
+    <div>
+      <b>${esc(u.ism)}</b> <span class="muted">(${esc(u.kasb)})</span><br>
+      <span class="muted">⭐ ${u.rating} (${u.reviewCount}) · ${u.busy?'<b style="color:var(--err)">🔴 Xizmatda</b>':'<b style="color:var(--ok)">🟢 Bo‘sh</b>'}</span>
+    </div>
+    ${u.busy?`<button class="btn sm alt" onclick="loadAdmin('free_usta','${u.id}')">Bo‘shatish</button>`:''}
+  </div>`).join('');
+  const oRows=(d.orders||[]).slice(0,10).map(o=>`<div class="li">
+    <div><b>№${esc(o.id)}</b> · ${esc(o.usta)}<br><span class="muted">${esc(o.item)} · ${fmt(o.price)}</span></div>
+    <span class="badge">${o.rej?'Rad etildi':steps()[o.step]||''}</span>
+  </div>`).join('');
+  return `<div class="stat-grid">
+    <div class="stat-box"><b>${d.stats.totalMasters}</b><span class="muted">Jami usta</span></div>
+    <div class="stat-box"><b style="color:var(--err)">${d.stats.busyMasters}</b><span class="muted">Xizmatda</span></div>
+    <div class="stat-box"><b>${d.stats.totalOrders}</b><span class="muted">Buyurtmalar</span></div>
+  </div>
+  <h2>Ustalar holati</h2>${uRows||'<p class="muted">Ustalar yo‘q</p>'}
+  <h2>So‘nggi buyurtmalar</h2>${oRows||'<p class="muted">Buyurtmalar yo‘q</p>'}`;
+}
+
+// ===== BONUS VA REFERAL =====
+S.bonus=null;S.bState='loading';S.useBonus=false;S.copied=false;
+let BSIG='',BBUSY=false;
+async function loadBonus(retry){
+if(!TG||!TG.initData){S.bState='nontg';if(S.view==='bonus')render();return}
+if(BBUSY)return;BBUSY=true;
+if(!S.bonus&&S.bState!=='loading'){S.bState='loading';if(S.view==='bonus')render()}
+try{
+const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
+const r=await fetch(API+'/bonus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData}),signal:ctl.signal});
+clearTimeout(to);
+if(!r.ok)throw new Error('http '+r.status);
+const d=await r.json();
+if(!d||typeof d.balance!=='number')throw new Error('bad');
+const sig=JSON.stringify(d);const changed=sig!==BSIG;BSIG=sig;
+S.bonus=d;S.bState='ok';
+if(changed&&(S.view==='bonus'||S.view==='confirm'))render()
+}catch(e){
+if(!retry){BBUSY=false;return setTimeout(()=>loadBonus(true),3000)}
+if(!S.bonus)S.bState='error';
+if(S.view==='bonus')render()
+}
+BBUSY=false}
+setInterval(()=>{if(S.view==='bonus')loadBonus(true)},15000);
+function bonusUse(){if(!S.bonus||!S.item)return 0;const cap=Math.round(S.item[1]*(S.bonus.cap||10)/100);const pd=S.promoOk?S.promoOk.disc:0;return Math.max(0,Math.min(S.bonus.balance,cap-pd))}
+function bonusBlock(){const u=bonusUse();if(!u)return '';return `<div class="bon"><div><b>🎁 ${t('useBonus')}</b><div class="muted">${t('bonusBal')}: ${fmt(S.bonus.balance)}</div></div><button class="chip ${S.useBonus?'on':''}" onclick="S.useBonus=!S.useBonus;render()">−${fmt(u)}</button></div>`}
+function shareRef(){const l=S.bonus&&S.bonus.link;if(!l)return;const url='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(t('refShareText'));if(TG&&TG.openTelegramLink)TG.openTelegramLink(url);else window.open(url,'_blank')}
+function copyRef(){const l=S.bonus&&S.bonus.link;if(!l)return;
+const done=()=>{S.copied=true;render();setTimeout(()=>{S.copied=false;if(S.view==='bonus')render()},1800)};
+const fb=()=>{const a=document.createElement('textarea');a.value=l;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);done()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(l).then(done).catch(fb);else fb()}
+function bonusView(){
+const b=S.bonus;
+if(S.bState==='nontg')return `<div class="empty"><span>🎁</span><p class="muted">${t('bonusTg')}</p></div>`;
+if(!b)return S.bState==='error'?`<div class="empty"><span>📡</span><p class="muted">${t('bonusFail')}</p></div><button class="btn" onclick="loadBonus()">${t('retry')}</button>`:`<div class="empty"><span>⏳</span><p class="muted">${t('bonusLoading')}</p></div>`;
+const hn={welcome:t('hWelcome'),ref:t('hRef'),use:t('hUse'),refund:t('hRefund')};
+const fr=b.friends.length?b.friends.map(f=>`<div class="li"><span>👤 ${esc(f.name||'—')}</span><span class="muted">${f.done?t('friendDone'):t('friendWait')}</span></div>`).join(''):`<p class="muted">${t('friendsNone')}</p>`;
+const hi=b.history.length?b.history.map(x=>`<div class="li"><span>${hn[String(x.why).split(':')[0]]||'🎁'}</span><span class="${x.n>0?'plus':'minus'}">${x.n>0?'+':'−'}${fmt(Math.abs(x.n))}</span></div>`).join(''):'';
+return `<div class="bal"><small>${t('bonusBal')}</small><b>${fmt(b.balance)}</b><small>${t('bonusEarned')}: ${fmt(b.total)}</small><small style="margin-top:8px">${t('bonusRule').replace('%P%',b.cap)}</small></div>
+<div class="card2"><b>👥 ${t('refTitle')}</b><p class="muted">${t('refText').replace('%B%',fmt(b.reward))}</p><div class="lbox">${esc(b.link)}</div><div class="two"><button class="btn" onclick="shareRef()">📤 ${t('refShare')}</button><button class="btn alt" onclick="copyRef()">${S.copied?t('refCopied'):'📋 '+t('refCopy')}</button></div><p class="muted">${t('limitNote').replace('%M%',b.max)}</p></div>
+<h2>${t('howTitle')}</h2><ol class="how"><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol>
+<h2>${t('friendsTitle')}</h2>${fr}
+${hi?`<h2 style="margin-top:18px">${t('histTitle')}</h2>${hi}`:''}`}
+
+// ===== JOYLASHUV (LOKATSIYA) FUNKSIYALARI =====
+function setLocMode(m){
+  S.locMode=m;
+  S.locErr='';
+  render();
+  if(m==='gps' && !S.loc && !S.locBusy){
+    getLoc();
+  }
+}
+
+function locFail(){S.locBusy=false;S.locErr=t('locErr');render()}
+
+async function fetchAddressName(lat, lon){
+  try{
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${LANG}`);
+    if(!res.ok) return;
+    const data = await res.json();
+    if(data && data.address){
+      const a = data.address;
+      const parts = [
+        a.city || a.town || a.village || a.state,
+        a.suburb || a.district || a.neighbourhood || a.county,
+        a.road || a.pedestrian,
+        a.house_number
+      ].filter(Boolean);
+      if(parts.length > 0){
+        S.locAddr = parts.join(', ');
+        render();
+      }
+    }
+  }catch(e){}
+}
+
+function locDone(la,lo){
+  const lat = Math.round(la*1e5)/1e5;
+  const lon = Math.round(lo*1e5)/1e5;
+  S.loc={lat, lon};
+  S.locBusy=false;
+  S.locErr='';
+  render();
+  fetchAddressName(lat, lon);
+}
+
+function geoFallback(){
+  if(!navigator.geolocation)return locFail();
+  navigator.geolocation.getCurrentPosition(
+    p=>locDone(p.coords.latitude,p.coords.longitude),
+    locFail,
+    {enableHighAccuracy:true,timeout:15000,maximumAge:60000}
+  );
+}
+
+function getLoc(){
+  if(S.locBusy)return;
+  S.locBusy=true;S.locErr='';render();
+  setTimeout(()=>{if(S.locBusy)locFail()},20000);
+  const LM=TG&&TG.LocationManager;
+  if(LM&&LM.init){
+    try{LM.init(()=>{
+      if(!LM.isLocationAvailable)return geoFallback();
+      LM.getLocation(l=>{if(l&&typeof l.latitude==='number')locDone(l.latitude,l.longitude);else locFail()})
+    })}catch(e){geoFallback()}
+  }else geoFallback();
+}
+
+function clearLoc(){S.loc=null;S.locAddr='';S.locErr='';render()}
+
+function toPros(){
+  const hasManual = (S.addr||'').trim().length > 0;
+  const hasGps = !!S.loc;
+  if(!hasManual && !hasGps){
+    say(t('needAddr'));
+    return;
+  }
+  loadUstalar();
+}
+
+// Promo kod
+async function applyPromo(){
+if(S.promoBusy)return;
+const code=(S.promoCode||'').trim();
+if(!code){S.promoErr=t('promoEnter');render();return}
+if(!TG||!TG.initData){say(t('tgPromo'));return}
+S.promoBusy=true;S.promoErr='';render();
+try{
+const r=await fetch(API+'/promo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,code:code,price:S.item[1]})});
+const d=await r.json().catch(()=>({}));
+if(d.ok&&d.disc>0){S.promoOk={code:code.toUpperCase(),disc:d.disc,final:d.final};S.promoErr=''}
+else{S.promoOk=null;S.promoErr=d.ok?t('promoNoDisc'):perrT(d.error)}
+}catch(e){S.promoOk=null;S.promoErr=t('promoNet')}
+S.promoBusy=false;render();
+}
+function clearPromo(){S.promoOk=null;S.promoCode='';S.promoErr='';render()}
+
+async function order(){
+if(S.sending)return;
+if(!TG||!TG.initData){say(t('tgOrder'));return}
+S.sending=true;render();
+
+let finalAddr = (S.addr||'').trim();
+if(S.locMode==='gps' && S.loc){
+  if(S.locAddr && finalAddr) finalAddr = `${S.locAddr} (${finalAddr})`;
+  else if(S.locAddr) finalAddr = S.locAddr;
+  else if(!finalAddr) finalAddr = 'Joylashuv yuborildi';
+} else if(!finalAddr){
+  finalAddr = S.loc ? (S.locAddr || 'Joylashuv yuborildi') : 'Manzil kiritilmagan';
+}
+
+try{
+const r=await fetch(API+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData,order:{cat:S.cat.n.uz,item:S.item[0].uz,price:S.item[1],usta:S.usta.n,ustaIdx:S.usta.i,time:S.time,addr:finalAddr,note:S.note,promo:S.promoOk?S.promoOk.code:'',useBonus:!!(S.useBonus&&bonusUse()>0),loc:S.loc}})});
+const d=await r.json().catch(()=>({}));
+if(!r.ok){
+if(d.error&&/band|xizmatda/i.test(d.error)){S.sending=false;render();say(d.error);return}
+if(S.promoOk&&/promo/i.test(d.error||'')){S.sending=false;S.promoOk=null;S.promoErr=perrT(d.error);render();say(perrT(d.error));return}
+throw new Error('server')}
+if(S.bonus&&d.order.bon)S.bonus.balance=Math.max(0,S.bonus.balance-d.order.bon);S.useBonus=false;setTimeout(()=>loadBonus(true),1500);S.orders=[d.order].concat(S.orders.filter(x=>x.id!==d.order.id));S.cur=d.order;S.promoOk=null;S.promoCode='';S.promoErr='';S.loc=null;S.locAddr='';S.tab='orders';S.sending=false;go('track');
+}catch(e){S.sending=false;render();say(t('orderFail'))}
+}
+function openOrder(i){S.cur=S.orders[i];S.revText='';S.revRating=5;go('track')}
+function back(){const m={svc:'home',form:'svc',ustalar:'form',confirm:'ustalar',track:'orders',admin:'home'};go(m[S.view]||'home')}
+function langBar(){return `<div class="lang">${LANGS.map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')" aria-label="${LABEL[l]}">${LABEL[l]}</button>`).join('')}</div>`}
+function header(ttl,sub,showBack){return `<header>${showBack?`<button class="back" onclick="back()" aria-label="${t('back')}">←</button>`:LOGO}<div><b>${ttl}</b><small>${sub}</small></div>${langBar()}</header>`}
+function nav(){return `<nav>
+  <button class="${S.tab==='home'?'on':''}" onclick="tab('home')"><span>🏠</span>${t('navServices')}</button>
+  <button class="${S.tab==='orders'?'on':''}" onclick="tab('orders')"><span>📋</span>${t('myOrders')}${S.orders.length?' ('+S.orders.length+')':''}</button>
+  <button class="${S.tab==='bonus'?'on':''}" onclick="tab('bonus')"><span>🎁</span>${t('navBonus')}</button>
+  <button class="${S.tab==='admin'?'on':''}" onclick="tab('admin')"><span>👑</span>${t('navAdmin')}</button>
+</nav>`}
+
+function addressSection(){
+  const isGps = S.locMode === 'gps';
+  let body = '';
+  if(!isGps){
+    body = `<input id="a" value="${esc(S.addr)}" placeholder="${esc(t('addrPh'))}" oninput="S.addr=this.value">`;
+  } else {
+    if(S.loc){
+      body = `<div class="loc-card">
+        <div class="pok">
+          <div>
+            <b>📍 ${t('locOk')}</b>
+            ${S.locAddr ? `<div style="font-size:13px;margin-top:4px;font-weight:700">${esc(S.locAddr)}</div>` : `<div class="muted" style="font-size:12px;margin-top:2px">${S.loc.lat}, ${S.loc.lon}</div>`}
+          </div>
+          <button onclick="clearLoc()">${t('remove')}</button>
+        </div>
+        <input id="a" style="margin-top:10px;box-shadow:none;border:1px solid var(--line)" value="${esc(S.addr)}" placeholder="${esc(t('extraAddrPh'))}" oninput="S.addr=this.value">
+        <p class="muted" style="margin:8px 2px 0;font-size:12px">${t('locNote')}</p>
+      </div>`;
+    } else {
+      body = `<div class="loc-card">
+        <button class="btn alt" style="margin-top:0;padding:14px;font-size:15px" onclick="getLoc()" ${S.locBusy?'disabled':''}>${S.locBusy?t('locFind'):t('locBtn')}</button>
+        ${S.locErr?`<div class="perr">${esc(S.locErr)}</div>`:''}
+      </div>`;
+    }
+  }
+
+  return `<label>${t('address')}</label>
+  <div class="loc-tabs">
+    <button type="button" class="${!isGps?'on':''}" onclick="setLocMode('manual')">${t('tabManual')}</button>
+    <button type="button" class="${isGps?'on':''}" onclick="setLocMode('gps')">${t('tabGps')}</button>
+  </div>
+  ${body}`;
+}
+
+function promoBlock(){
+if(S.promoOk)return `<label>${t('promoTitle')}</label><div class="pok"><span>🎁 <b>${esc(S.promoOk.code)}</b> ${t('applied')}</span><button onclick="clearPromo()">${t('remove')}</button></div>`;
+return `<label for="p">${t('promoLabel')}</label><div class="prow"><input id="p" value="${esc(S.promoCode)}" placeholder="${esc(t('promoPh'))}" autocapitalize="characters" autocomplete="off" oninput="S.promoCode=this.value"><button class="btn alt" onclick="applyPromo()" ${S.promoBusy?'disabled':''}>${S.promoBusy?'…':t('apply')}</button></div>${S.promoErr?`<div class="perr">${esc(S.promoErr)}</div>`:''}`}
+
+function reviewBlock(o){
+  if(o.step!==3||o.rej)return '';
+  if(o.reviewed||o.comment){
+    return `<div class="sum"><b>💬 ${t('reviewTitle')}</b><p class="muted" style="margin-top:6px">⭐ ${o.rate||5}/5 — "${esc(o.comment||'')}"</p></div>`;
+  }
+  const wc=wordCount(S.revText);
+  return `<div class="sum">
+    <b>💬 ${t('reviewTitle')}</b>
+    <div style="margin:10px 0">
+      <label style="margin:0 0 6px;font-size:13px">${t('rating')}:</label>
+      <select onchange="S.revRating=Number(this.value)">
+        ${[5,4,3,2,1].map(n=>`<option value="${n}" ${S.revRating===n?'selected':''}>${'⭐'.repeat(n)} (${n}/5)</option>`).join('')}
+      </select>
+    </div>
+    <textarea placeholder="${esc(t('reviewPh'))}" oninput="onRevInput(this.value)">${esc(S.revText)}</textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <span class="muted" style="color:${wc>50?'var(--err)':'var(--muted)'}">${wc} / 50 so‘z</span>
+      <button class="btn sm" onclick="submitReview('${o.id}')" ${S.revSending||wc>50?'disabled':''}>${S.revSending?t('sending'):t('reviewSend')}</button>
+    </div>
+  </div>`;
+}
+
+function render(){let h='',v=S.view;
+if(v==='home'){h=header('Hamusta',t('brandSub'))+`<main><div class="hero"><b>${t('heroTitle')}</b><p>${t('heroText')}</p><i>🛠️</i></div><h1>${t('whichPro')}</h1><div class="grid">${CATS.map(c=>`<button class="cat" style="--t:${c.t}" onclick="pickCat('${c.id}')"><span>${c.i}</span><b>${tr(c.n)}</b><small>${nSvc(c.items.length)}</small></button>`).join('')}</div><h2>${t('whyUs')}</h2><div class="trust"><div><em>✅</em>${t('trust1')}</div><div><em>💰</em>${t('trust2')}</div><div><em>🛡</em>${t('trust3')}</div><div><em>⭐</em>${t('trust4')}</div></div></main>`}
+if(v==='svc'){h=header(tr(S.cat.n),t('exactPrices'),1)+`<main><h1>${t('chooseService')}</h1>${S.cat.items.map((it,i)=>`<button class="row" onclick="pickItem(${i})"><div><b>${tr(it[0])}</b><div class="muted">${t('warranty')}</div></div><div class="price">${fmt(it[1])}</div></button>`).join('')}</main>`}
+if(v==='form'){h=header(t('orderTitle'),t('orderSub'),1)+`<main><div class="sum"><p><b>${esc(tr(S.item[0]))}</b><span class="price">${fmt(S.item[1])}</span></p><p class="muted">${tr(S.cat.n)}</p></div>${addressSection()}<label for="n">${t('problem')}</label><textarea id="n" placeholder="${esc(t('problemPh'))}" oninput="S.note=this.value">${esc(S.note)}</textarea><label>${t('when')}</label><div class="chips">${TIMES.map(x=>`<button class="chip ${S.time===x.uz?'on':''}" onclick="setTime('${x.uz}')">${tr(x)}</button>`).join('')}</div><button class="btn" onclick="toPros()">${t('seePros')}</button></main>`}
+if(v==='ustalar'){
+  const k=KASB[S.cat.id];
+  const L=UST?UST.map((u,i)=>[u,i]).filter(x=>x[0].kasb===k):[];
+  const filterBar=`<div class="filter-bar">
+    <button type="button" class="chip ${S.sortBy==='nearest'?'on':''}" onclick="loadUstalar('nearest')">${t('sortNearest')}</button>
+    <button type="button" class="chip ${S.sortBy==='rating'?'on':''}" onclick="loadUstalar('rating')">${t('sortRating')}</button>
+  </div>`;
+  h=header(t('prosTitle'),t('trust1'),1)+`<main>${filterBar}${S.err?`<div class="empty"><span>📡</span><p class="muted">${t('loadFail')}</p></div><button class="btn" onclick="loadUstalar()">${t('retry')}</button>`:!UST?`<div class="empty"><span>⏳</span><p class="muted">${t('loading')}</p></div>`:L.length?L.map(([u,i])=>{
+    const isBusy=!!u.busy;
+    const distTxt=(typeof u.distKm==='number')?` · 📍 ${u.distKm} km`:'';
+    return `<button class="row ${isBusy?'busy-card':''}" onclick="pickUsta(${i})" ${isBusy?'aria-disabled="true"':''}>
+      <div class="usta">
+        <div class="ava ${isBusy?'busy-ava':''}">${esc(u.ism[0])}</div>
+        <div>
+          <b>${esc(u.ism)}</b>
+          ${isBusy?`<span class="badge-busy">${t('inService')}</span>`:`<span class="badge">${t('verified')}</span>`}
+          <span class="badge-rate">⭐ ${u.rating||5} (${u.reviewCount||0})</span>
+          <div class="muted">${esc(kasbT(u.kasb))}${esc(distTxt)}</div>
+        </div>
+      </div>
+    </button>`;
+  }).join(''):`<div class="empty"><span>🔍</span><p class="muted">${t('noPros')}</p></div>`}</main>`
+}
+if(v==='confirm'){const bu=S.useBonus?bonusUse():0;const fin=(S.promoOk?S.promoOk.final:S.item[1])-bu;h=header(t('confirmTitle'),t('confirmSub'),1)+`<main><div class="sum"><p><span>${t('service')}</span><b>${esc(tr(S.item[0]))}</b></p><p><span>${t('pro')}</span><b>${esc(S.usta.n)}</b></p><p><span>${t('time')}</span><b>${timeT(S.time)}</b></p><p><span>${t('address')}</span><b>${esc(addrShow())}</b></p>${(S.promoOk||bu)?`<p><span>${t('price')}</span><b>${fmt(S.item[1])}</b></p>`:''}${S.promoOk?`<p><span>${t('discount')}</span><b style="color:var(--ok)">−${fmt(S.promoOk.disc)}</b></p>`:''}${bu?`<p><span>🎁 ${t('bonusWord')}</span><b style="color:var(--ok)">−${fmt(bu)}</b></p>`:''}<p><span>${t('total')}</span><b class="price">${fmt(fin)}</b></p></div>${promoBlock()}${bonusBlock()}<p class="muted">${t('payNote')}</p><button class="btn" onclick="order()" ${S.sending?'disabled':''}>${S.sending?t('sending'):t('placeOrder')}</button></main>`}
+if(v==='orders'){const empty=S.oState==='loading'?`<div class="empty"><span>⏳</span><p class="muted">${t('ordersLoading')}</p></div>`:S.oState==='error'?`<div class="empty"><span>📡</span><p class="muted">${t('ordersFail')}</p></div><button class="btn" onclick="loadOrders()">${t('retry')}</button>`:`<div class="empty"><span>📋</span><p class="muted">${t('noOrders')}</p></div><button class="btn" onclick="tab('home')">${t('pickService')}</button>`;h=header(t('myOrders'),t('myOrdersSub'))+`<main>${S.orders.length?S.orders.map((o,i)=>`<button class="row" onclick="openOrder(${i})"><div><b>${esc(itemT(o.item))}</b><div class="muted">${esc(o.usta)} · ${o.rej?t('rejected'):steps()[o.step]}</div></div><div class="price">${fmt(o.price)}</div></button>`).join(''):empty}</main>`}
+if(v==='track'){const o=S.cur;h=header(t('orderNo')+o.id,esc(itemT(o.item)),1)+`<main><div class="sum"><div class="usta"><div class="ava">${esc(o.usta[0])}</div><div><b>${esc(o.usta)}</b><div class="muted">${esc(kasbT(o.kasb))} · ${esc(addrT(o.addr))}</div></div></div></div>${o.rej?`<div class="sum" style="margin-top:14px"><b>❌ ${t('proBusy')}</b><p class="muted">${t('proBusyText')}</p></div>`:`<ul class="steps">${steps().map((s,i)=>`<li class="${i<o.step||(i===3&&o.step===3)?'done':i===o.step?'now':''}"><i>${i<=o.step&&(i<o.step||o.step===3)?'✓':i+1}</i>${s}</li>`).join('')}</ul>`}<div class="sum"><p><span>${t('price')}</span><b class="price">${fmt(o.price)}</b></p>${o.disc-(o.bon||0)>0?`<p><span>🎁 ${esc(o.promo||'')}</span><b style="color:var(--ok)">−${fmt(o.disc-(o.bon||0))}</b></p>`:''}${o.bon&&!o.rej?`<p><span>🎁 ${t('bonusWord')}</span><b style="color:var(--ok)">−${fmt(o.bon)}</b></p>`:''}${o.step===3?`<p><span>${t('payment')}</span><b>${o.pay?'✅ '+esc(payT(o.pay)):t('payChoose')}</b></p>${o.rate?`<p><span>${t('rating')}</span><b>${'⭐'.repeat(o.rate)}</b></p>`:''}`:''}</div>${reviewBlock(o)}<p class="muted">${t('notifyNote')}</p></main>`}
+if(v==='bonus'){h=header(t('bonusTitle'),t('bonusSub'))+`<main>${bonusView()}</main>`}
+if(v==='admin'){h=header('Admin Panel','Hamusta boshqaruv',1)+`<main>${adminView()}</main>`}
+$.innerHTML=h+nav()}
+document.documentElement.lang=LANG;document.title=t('title');
+if(TG){TG.ready();TG.expand();try{TG.setHeaderColor('#FFC91F')}catch(e){}}
+render();
+loadOrders();
+loadBonus();
+</script>
+</body>
+</html>
